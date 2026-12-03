@@ -183,8 +183,19 @@ export const OrderTrackingScreen: React.FC<OrderTrackingScreenProps> = ({
         <View style={styles.card}>
           <View style={styles.orderNumberRow}>
             <Text style={styles.cardTitle}>Order #{order.order_number}</Text>
-            <Text style={styles.paymentMethodBadge}>CASH ON DELIVERY</Text>
+            <Text style={styles.paymentMethodBadge}>
+              {order.payment_method === 'UPI'
+                ? order.payment_status === 'paid'
+                  ? 'UPI • PAID'
+                  : 'UPI • VERIFYING'
+                : 'CASH ON DELIVERY'}
+            </Text>
           </View>
+          {order.payment_method === 'UPI' && order.upi_ref_number ? (
+            <Text style={[styles.itemMeta, { marginBottom: 8 }]}>
+              UPI Ref / UTR: {order.upi_ref_number}
+            </Text>
+          ) : null}
 
           <View style={styles.itemsList}>
             {order.order_items?.map((item) => (
@@ -224,7 +235,9 @@ export const OrderTrackingScreen: React.FC<OrderTrackingScreenProps> = ({
               </Text>
             </View>
             <View style={[styles.billRow, styles.totalBillRow]}>
-              <Text style={styles.totalBillLabel}>Total Amount (COD)</Text>
+              <Text style={styles.totalBillLabel}>
+                Total Amount ({order.payment_method || 'COD'})
+              </Text>
               <Text style={styles.totalBillVal}>{formatPaiseToRupees(order.total_paise)}</Text>
             </View>
           </View>

@@ -117,7 +117,9 @@ export const OrdersListScreen: React.FC<OrdersListScreenProps> = ({
 
                 <View style={styles.orderCardFooter}>
                   <View>
-                    <Text style={styles.totalLabel}>Total (COD)</Text>
+                    <Text style={styles.totalLabel}>
+                      Total ({order.payment_method || 'COD'})
+                    </Text>
                     <Text style={styles.totalValue}>{formatPaiseToRupees(order.total_paise)}</Text>
                   </View>
 

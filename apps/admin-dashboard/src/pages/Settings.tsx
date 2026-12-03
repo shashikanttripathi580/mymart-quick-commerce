@@ -13,6 +13,7 @@ import {
   Mail,
   Truck,
   MapPin,
+  QrCode,
 } from 'lucide-react';
 import {
   rupeesToPaise,
@@ -34,6 +35,8 @@ export const Settings: React.FC = () => {
   const [minOrderRupees, setMinOrderRupees] = useState<number | ''>(99);
   const [freeDeliveryThresholdRupees, setFreeDeliveryThresholdRupees] = useState<number | ''>(249);
   const [isStoreOpen, setIsStoreOpen] = useState(true);
+  const [upiId, setUpiId] = useState('');
+  const [upiQrUrl, setUpiQrUrl] = useState('');
   const [serviceablePincodes, setServiceablePincodes] = useState<string[]>([]);
   const [storeAddress, setStoreAddress] = useState('');
 
@@ -57,6 +60,8 @@ export const Settings: React.FC = () => {
       setMinOrderRupees(paiseToRupeesNumber(settings.minimum_order_paise));
       setFreeDeliveryThresholdRupees(paiseToRupeesNumber(settings.free_delivery_threshold_paise));
       setIsStoreOpen(settings.is_store_open);
+      setUpiId(settings.upi_id || '');
+      setUpiQrUrl(settings.upi_qr_url || '');
       setServiceablePincodes(settings.serviceable_pincodes || []);
       setStoreAddress(settings.store_address);
     }
@@ -98,6 +103,8 @@ export const Settings: React.FC = () => {
         minimum_order_paise: rupeesToPaise(minOrderRupees),
         free_delivery_threshold_paise: rupeesToPaise(freeDeliveryThresholdRupees),
         is_store_open: isStoreOpen,
+        upi_id: upiId.trim(),
+        upi_qr_url: upiQrUrl.trim(),
         serviceable_pincodes: serviceablePincodes,
         store_address: storeAddress.trim(),
       };
@@ -281,6 +288,45 @@ export const Settings: React.FC = () => {
               onChange={(url) => setLogoUrl(url)}
               label="Store Brand Logo"
             />
+          </div>
+        </div>
+
+        {/* Merchant UPI Payments (0% Fee) */}
+        <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+          <div className="pb-3 border-b border-slate-100">
+            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <QrCode className="w-4 h-4 text-emerald-600" />
+              Merchant UPI Payments (PhonePe / GPay Business)
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Customers will see the &quot;Pay via UPI&quot; option at checkout once your Merchant UPI ID is configured here.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Merchant UPI ID (VPA)
+              </label>
+              <input
+                type="text"
+                value={upiId}
+                onChange={(e) => setUpiId(e.target.value)}
+                placeholder="e.g. megamart.shop@ybl or q123456@okbizicici"
+                className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              />
+              <span className="text-[10px] text-slate-400 mt-1 block">
+                Use a PhonePe Business / Google Pay for Business UPI ID to avoid personal UPI intent blocks.
+              </span>
+            </div>
+
+            <div>
+              <ImageUploader
+                value={upiQrUrl}
+                onChange={(url) => setUpiQrUrl(url)}
+                label="Merchant UPI QR Code Image (Optional)"
+              />
+            </div>
           </div>
         </div>
 

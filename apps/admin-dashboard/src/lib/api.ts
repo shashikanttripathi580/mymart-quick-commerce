@@ -493,6 +493,21 @@ export async function updateOrderStatus(
   if (error) throw new Error(error.message);
 }
 
+export async function verifyOrderPayment(orderId: string): Promise<void> {
+  if (shouldUseMock()) {
+    localOrders = localOrders.map((o) =>
+      o.id === orderId ? { ...o, payment_status: 'paid', updated_at: new Date().toISOString() } : o
+    );
+    return;
+  }
+
+  const { error } = await supabase.rpc('admin_verify_order_payment', {
+    p_order_id: orderId,
+  });
+
+  if (error) throw new Error(error.message);
+}
+
 export async function createCustomerOrder(payload: {
   address: any;
   items: { product: Product; quantity: number }[];

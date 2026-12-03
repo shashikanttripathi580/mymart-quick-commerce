@@ -29,7 +29,7 @@ import {
   ORDER_STATUS_DETAILS,
   VALID_STATUS_TRANSITIONS,
 } from '@mymart/shared';
-import { getOrders, updateOrderStatus, subscribeToOrders } from '../lib/api';
+import { getOrders, updateOrderStatus, verifyOrderPayment, subscribeToOrders } from '../lib/api';
 import { StatusBadge } from '../components/StatusBadge';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -129,6 +129,16 @@ export const Orders: React.FC = () => {
       reason: cancelReason,
     });
   };
+
+  const verifyPaymentMutation = useMutation({
+    mutationFn: (orderId: string) => verifyOrderPayment(orderId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+      if (selectedOrder) {
+        setSelectedOrder((prev) => (prev ? { ...prev, payment_status: 'paid' } : null));
+      }
+    },
+  });
 
   const tabs: { key: string; label: string; count?: number }[] = [
     { key: 'all', label: 'All Orders' },
@@ -266,7 +276,29 @@ export const Orders: React.FC = () => {
                       {order.order_items?.length || 1} items
                     </td>
                     <td className="py-3.5 px-5 font-extrabold text-slate-900">
-                      {formatPaiseToRupees(order.total_paise)}
+                      <div>{formatPaiseToRupees(order.total_paise)}</div>
+                      <div className="mt-0.5 flex items-center gap-1">
+                        <span
+                          className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                            order.payment_method === 'UPI'
+                              ? 'bg-indigo-50 text-indigo-700'
+                              : 'bg-slate-100 text-slate-600'
+                          }`}
+                        >
+                          {order.payment_method || 'COD'}
+                        </span>
+                        {order.payment_method === 'UPI' && (
+                          <span
+                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                              order.payment_status === 'paid'
+                                ? 'bg-emerald-50 text-emerald-700'
+                                : 'bg-amber-50 text-amber-700'
+                            }`}
+                          >
+                            {order.payment_status === 'paid' ? 'Paid' : 'Verify UTR'}
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="py-3.5 px-5">
                       <StatusBadge status={order.order_status} size="sm" />
@@ -374,7 +406,10 @@ export const Orders: React.FC = () => {
                       disabled={statusMutation.isPending}
                       className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5"
                     >
-                      <CheckCircle className="w-4 h-4" /> Mark Delivered (Collect COD)
+                      <CheckCircle className="w-4 h-4" />{' '}
+                      {selectedOrder.payment_method === 'UPI'
+                        ? 'Mark Delivered'
+                        : 'Mark Delivered (Collect COD)'}
                     </button>
                   )}
 
@@ -399,6 +434,54 @@ export const Orders: React.FC = () => {
                       ✓ Reserved inventory items were safely restored
                     </p>
                   </div>
+                )}
+              </div>
+
+              {/* Payment & UPI Verification Card */}
+              <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                    <CreditCard className="w-4 h-4 text-emerald-600" />
+                    Payment Details ({selectedOrder.payment_method || 'COD'})
+                  </h3>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase ${
+                      selectedOrder.payment_status === 'paid'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-amber-100 text-amber-800'
+                    }`}
+                  >
+                    {selectedOrder.payment_status}
+                  </span>
+                </div>
+
+                {selectedOrder.payment_method === 'UPI' ? (
+                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                      <p className="text-[11px] font-semibold text-slate-500">
+                        Customer UPI Ref / UTR Number
+                      </p>
+                      <p className="text-sm font-mono font-black text-slate-900 select-all">
+                        {selectedOrder.upi_ref_number || 'Not provided'}
+                      </p>
+                    </div>
+                    {selectedOrder.payment_status !== 'paid' && (
+                      <button
+                        type="button"
+                        onClick={() => verifyPaymentMutation.mutate(selectedOrder.id)}
+                        disabled={verifyPaymentMutation.isPending}
+                        className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs transition disabled:opacity-50"
+                      >
+                        {verifyPaymentMutation.isPending
+                          ? 'Verifying...'
+                          : 'Confirm UPI Received (Mark Paid)'}
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-xs text-slate-500">
+                    Cash / UPI QR to be collected on delivery.
+                  </p>
                 )}
               </div>
 
@@ -495,7 +578,7 @@ export const Orders: React.FC = () => {
                     </div>
                   )}
                   <div className="flex justify-between text-sm font-black text-slate-900 pt-2 border-t border-slate-100">
-                    <span>Total Bill (COD)</span>
+                    <span>Total Bill ({selectedOrder.payment_method || 'COD'})</span>
                     <span className="text-emerald-700">
                       {formatPaiseToRupees(selectedOrder.total_paise)}
                     </span>

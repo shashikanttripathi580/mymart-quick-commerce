@@ -215,8 +215,9 @@ export async function placeOrder(payload: PlaceOrderPayload): Promise<{ order_id
       delivery_fee_paise: 0,
       discount_paise: 0,
       total_paise: 29800,
-      payment_method: 'COD',
+      payment_method: payload.payment_method || 'COD',
       payment_status: 'pending',
+      upi_ref_number: payload.upi_ref_number || null,
       order_status: 'placed',
       is_stock_restored: false,
       cancel_reason: null,
@@ -236,6 +237,8 @@ export async function placeOrder(payload: PlaceOrderPayload): Promise<{ order_id
   const { data, error } = await supabase.rpc('place_order', {
     p_address_id: payload.address_id,
     p_items: payload.items,
+    p_payment_method: payload.payment_method || 'COD',
+    p_upi_ref: payload.upi_ref_number?.trim() || null,
   });
 
   if (error) {

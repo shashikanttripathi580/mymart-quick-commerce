@@ -19,6 +19,8 @@ export declare const DEFAULT_STORE_SETTINGS: {
     minimum_order_paise: number;
     free_delivery_threshold_paise: number;
     is_store_open: boolean;
+    upi_id: string;
+    upi_qr_url: string;
     serviceable_pincodes: string[];
     store_address: string;
 };

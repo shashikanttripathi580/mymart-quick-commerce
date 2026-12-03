@@ -7,9 +7,12 @@ import {
   StyleSheet,
   ActivityIndicator,
   Alert,
+  TextInput,
+  Image,
+  Linking,
 } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
-import { CustomerAddress, formatPaiseToRupees, formatIndianAddress } from '@mymart/shared';
+import { PaymentMethod, formatPaiseToRupees, formatIndianAddress } from '@mymart/shared';
 import { useCartStore } from '../store/cartStore';
 import { getCustomerAddresses, getStoreSettings, placeOrder } from '../lib/api';
 import { useCustomerAuth } from '../context/AuthContext';
@@ -32,6 +35,8 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
   const { isAuthenticated } = useCustomerAuth();
 
   const [selectedAddressId, setSelectedAddressId] = useState<string | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('COD');
+  const [upiRefNumber, setUpiRefNumber] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -45,7 +50,6 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
     queryFn: getCustomerAddresses,
   });
 
-  // Pick default address once addresses load
   React.useEffect(() => {
     if (addresses && addresses.length > 0 && !selectedAddressId) {
       const def = addresses.find((a) => a.is_default) || addresses[0];
@@ -55,7 +59,6 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
 
   const selectedAddress = addresses?.find((a) => a.id === selectedAddressId);
 
-  // Check pincode serviceability
   const isPincodeServiceable =
     selectedAddress &&
     storeSettings?.serviceable_pincodes?.includes(selectedAddress.pincode);
@@ -65,6 +68,46 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
       ? 0
       : storeSettings?.delivery_fee_paise ?? 2500;
   const totalPayable = subtotal + deliveryFee;
+
+  const merchantUpiId = storeSettings?.upi_id?.trim() || '';
+  const merchantUpiQr = storeSettings?.upi_qr_url?.trim() || '';
+  const hasMerchantUpi = Boolean(merchantUpiId || merchantUpiQr);
+
+  const handleOpenUpiApp = async () => {
+    if (!merchantUpiId) {
+      Alert.alert(
+        'Scan QR Code',
+        'Please scan the merchant QR code using PhonePe, Google Pay, or Paytm and enter the 12-digit UTR number below.'
+      );
+      return;
+    }
+
+    const amountRupees = (totalPayable / 100).toFixed(2);
+    const storeName = storeSettings?.store_name || 'Mega Mart';
+    const upiUri =
+      `upi://pay?pa=${encodeURIComponent(merchantUpiId)}` +
+      `&pn=${encodeURIComponent(storeName)}` +
+      `&am=${encodeURIComponent(amountRupees)}` +
+      `&cu=INR` +
+      `&tn=${encodeURIComponent(`${storeName} Order`)}`;
+
+    try {
+      const supported = await Linking.canOpenURL(upiUri);
+      if (!supported) {
+        Alert.alert(
+          'No UPI App Detected',
+          `Copy UPI ID "${merchantUpiId}" and pay ${formatPaiseToRupees(totalPayable)} in PhonePe, Google Pay, or Paytm, then enter the UTR below.`
+        );
+        return;
+      }
+      await Linking.openURL(upiUri);
+    } catch {
+      Alert.alert(
+        'Could Not Launch UPI App',
+        `Please pay ${formatPaiseToRupees(totalPayable)} directly to "${merchantUpiId}" and enter your 12-digit UTR below.`
+      );
+    }
+  };
 
   const handlePlaceOrder = async () => {
     if (!isAuthenticated) {
@@ -96,6 +139,14 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
       return;
     }
 
+    const cleanUpiRef = upiRefNumber.trim();
+    if (paymentMethod === 'UPI' && cleanUpiRef.length < 8) {
+      setErrorMessage(
+        'After paying via UPI, please enter your 12-digit UPI Ref / UTR number before submitting.'
+      );
+      return;
+    }
+
     setIsSubmitting(true);
     setErrorMessage(null);
 
@@ -106,6 +157,8 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
           product_id: i.product.id,
           quantity: i.quantity,
         })),
+        payment_method: paymentMethod,
+        upi_ref_number: paymentMethod === 'UPI' ? cleanUpiRef : undefined,
       };
 
       const result = await placeOrder(payload);
@@ -133,6 +186,7 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
       <ScrollView
         style={{ flex: 1 }}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.scroll}
       >
         {errorMessage && (
@@ -187,16 +241,116 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
         {/* Payment Method Card */}
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Payment Method</Text>
-          <View style={styles.paymentOption}>
-            <View style={styles.radioOuter}>
-              <View style={styles.radioInner} />
+
+          {/* Cash on Delivery */}
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={() => {
+              setPaymentMethod('COD');
+              setErrorMessage(null);
+            }}
+            style={[
+              styles.paymentOption,
+              paymentMethod === 'COD' ? styles.paymentOptionActive : styles.paymentOptionInactive,
+            ]}
+          >
+            <View
+              style={[
+                styles.radioOuter,
+                paymentMethod !== 'COD' && { borderColor: '#cbd5e1' },
+              ]}
+            >
+              {paymentMethod === 'COD' && <View style={styles.radioInner} />}
             </View>
             <View style={{ flex: 1, marginLeft: 10 }}>
               <Text style={styles.paymentName}>Cash on Delivery (COD)</Text>
-              <Text style={styles.paymentSub}>Pay with cash or UPI to delivery rider at door</Text>
+              <Text style={styles.paymentSub}>Pay with cash or UPI QR to rider at doorstep</Text>
             </View>
-            <Text style={styles.codBadge}>SUPPORTED</Text>
-          </View>
+            <Text style={styles.codBadge}>COD</Text>
+          </TouchableOpacity>
+
+          {/* Pay via Merchant UPI */}
+          {hasMerchantUpi && (
+            <TouchableOpacity
+              activeOpacity={0.85}
+              onPress={() => {
+                setPaymentMethod('UPI');
+                setErrorMessage(null);
+              }}
+              style={[
+                styles.paymentOption,
+                paymentMethod === 'UPI' ? styles.paymentOptionActive : styles.paymentOptionInactive,
+              ]}
+            >
+              <View
+                style={[
+                  styles.radioOuter,
+                  paymentMethod !== 'UPI' && { borderColor: '#cbd5e1' },
+                ]}
+              >
+                {paymentMethod === 'UPI' && <View style={styles.radioInner} />}
+              </View>
+              <View style={{ flex: 1, marginLeft: 10 }}>
+                <Text style={styles.paymentName}>Pay Now via UPI</Text>
+                <Text style={styles.paymentSub}>PhonePe Business, Google Pay, Paytm (0% fee)</Text>
+              </View>
+              <Text style={styles.upiBadge}>UPI</Text>
+            </TouchableOpacity>
+          )}
+
+          {/* Merchant UPI Payment Box when UPI selected */}
+          {hasMerchantUpi && paymentMethod === 'UPI' && (
+            <View style={styles.upiBox}>
+              <Text style={styles.upiStepTitle}>
+                Step 1: Pay {formatPaiseToRupees(totalPayable)} to Merchant UPI
+              </Text>
+
+              {merchantUpiQr ? (
+                <View style={styles.qrWrapper}>
+                  <Image
+                    source={{ uri: merchantUpiQr }}
+                    style={styles.qrImage}
+                    resizeMode="contain"
+                  />
+                </View>
+              ) : null}
+
+              {merchantUpiId ? (
+                <View style={styles.upiIdRow}>
+                  <Text style={styles.upiIdLabel}>Merchant UPI ID (long-press to copy):</Text>
+                  <Text selectable style={styles.upiIdValue}>
+                    {merchantUpiId}
+                  </Text>
+                </View>
+              ) : null}
+
+              <TouchableOpacity
+                activeOpacity={0.85}
+                onPress={handleOpenUpiApp}
+                style={styles.openUpiBtn}
+              >
+                <Text style={styles.openUpiBtnText}>
+                  Pay {formatPaiseToRupees(totalPayable)} via UPI App →
+                </Text>
+              </TouchableOpacity>
+
+              <Text style={[styles.upiStepTitle, { marginTop: 12 }]}>
+                Step 2: Enter 12-Digit UPI Ref / UTR Number
+              </Text>
+              <TextInput
+                value={upiRefNumber}
+                onChangeText={setUpiRefNumber}
+                placeholder="e.g. 432198765432"
+                placeholderTextColor="#94a3b8"
+                autoCapitalize="characters"
+                maxLength={24}
+                style={styles.utrInput}
+              />
+              <Text style={styles.utrHint}>
+                Find the 12-digit UTR / Transaction Reference inside PhonePe or Google Pay after payment.
+              </Text>
+            </View>
+          )}
         </View>
 
         {/* Items Summary Card */}
@@ -243,7 +397,7 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
       {/* Place Order Sticky Bottom */}
       <View style={styles.bottomBar}>
         <View>
-          <Text style={styles.bottomLabel}>TOTAL BILL</Text>
+          <Text style={styles.bottomLabel}>TOTAL BILL ({paymentMethod})</Text>
           <Text style={styles.bottomAmount}>{formatPaiseToRupees(totalPayable)}</Text>
         </View>
 
@@ -256,7 +410,9 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
           {isSubmitting ? (
             <ActivityIndicator color="#ffffff" />
           ) : (
-            <Text style={styles.placeOrderBtnText}>Place COD Order →</Text>
+            <Text style={styles.placeOrderBtnText}>
+              {paymentMethod === 'UPI' ? 'Submit UPI Order →' : 'Place COD Order →'}
+            </Text>
           )}
         </TouchableOpacity>
       </View>
@@ -422,9 +578,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#f8fafc',
     borderRadius: 14,
     padding: 14,
+    marginTop: 10,
+  },
+  paymentOptionActive: {
     borderWidth: 1.5,
     borderColor: '#16a34a',
-    marginTop: 10,
+    backgroundColor: '#f0fdf4',
+  },
+  paymentOptionInactive: {
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
   },
   radioOuter: {
     width: 20,
@@ -459,6 +622,91 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
+  },
+  upiBadge: {
+    backgroundColor: '#e0e7ff',
+    color: '#4338ca',
+    fontSize: 10,
+    fontWeight: '900',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+  },
+  upiBox: {
+    marginTop: 12,
+    padding: 14,
+    borderRadius: 14,
+    backgroundColor: '#f8fafc',
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+  },
+  upiStepTitle: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: '#0f172a',
+    marginBottom: 8,
+  },
+  qrWrapper: {
+    alignItems: 'center',
+    backgroundColor: '#ffffff',
+    padding: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+    marginBottom: 10,
+  },
+  qrImage: {
+    width: 170,
+    height: 170,
+  },
+  upiIdRow: {
+    backgroundColor: '#ffffff',
+    padding: 10,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+    marginBottom: 10,
+  },
+  upiIdLabel: {
+    fontSize: 10,
+    color: '#64748b',
+    fontWeight: '600',
+  },
+  upiIdValue: {
+    fontSize: 13,
+    fontFamily: 'monospace',
+    fontWeight: '900',
+    color: '#0f172a',
+    marginTop: 2,
+  },
+  openUpiBtn: {
+    backgroundColor: '#4338ca',
+    paddingVertical: 11,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  openUpiBtnText: {
+    color: '#ffffff',
+    fontSize: 13,
+    fontWeight: '900',
+  },
+  utrInput: {
+    backgroundColor: '#ffffff',
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 13,
+    fontFamily: 'monospace',
+    fontWeight: '700',
+    color: '#0f172a',
+  },
+  utrHint: {
+    fontSize: 10,
+    color: '#64748b',
+    marginTop: 4,
+    lineHeight: 14,
   },
   itemsSummaryList: {
     marginTop: 10,

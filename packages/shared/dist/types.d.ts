@@ -55,7 +55,7 @@ export interface CustomerAddress {
 }
 export type OrderStatus = 'placed' | 'confirmed' | 'packed' | 'out_for_delivery' | 'delivered' | 'cancelled';
 export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded';
-export type PaymentMethod = 'COD';
+export type PaymentMethod = 'COD' | 'UPI';
 export interface OrderAddressSnapshot {
     full_name: string;
     phone: string;
@@ -89,6 +89,7 @@ export interface Order {
     total_paise: number;
     payment_method: PaymentMethod;
     payment_status: PaymentStatus;
+    upi_ref_number?: string | null;
     order_status: OrderStatus;
     is_stock_restored: boolean;
     cancel_reason: string | null;
@@ -107,6 +108,8 @@ export interface StoreSettings {
     minimum_order_paise: number;
     free_delivery_threshold_paise: number;
     is_store_open: boolean;
+    upi_id?: string;
+    upi_qr_url?: string;
     serviceable_pincodes: string[];
     store_address: string;
     updated_at: string;
@@ -141,6 +144,8 @@ export interface PlaceOrderPayload {
         product_id: string;
         quantity: number;
     }[];
+    payment_method?: PaymentMethod;
+    upi_ref_number?: string;
 }
 export interface UpdateOrderStatusPayload {
     order_id: string;

@@ -73,6 +73,8 @@ export const DEFAULT_STORE_SETTINGS = {
     minimum_order_paise: 9900, // ₹99
     free_delivery_threshold_paise: 24900, // ₹249
     is_store_open: true,
+    upi_id: '',
+    upi_qr_url: '',
     serviceable_pincodes: ['560001', '560002', '560025', '560034', '560038', '560068', '110001', '400001'],
     store_address: 'Plot 42, Green Glen Layout, Bellandur, Bengaluru, Karnataka - 560103',
 };
