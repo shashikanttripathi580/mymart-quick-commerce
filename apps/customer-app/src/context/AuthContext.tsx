@@ -95,6 +95,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
 
       if (error) return { success: false, error: error.message };
+      if (!data.session) {
+        return {
+          success: false,
+          error: 'Please confirm your email address first before signing in.',
+        };
+      }
       if (data.user) {
         setUser(data.user);
         await fetchProfile(data.user.id);
@@ -138,6 +144,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
 
       if (error) return { success: false, error: error.message };
+      if (!data.session) {
+        return {
+          success: false,
+          error: 'Account created! Please check your email and tap the confirmation link, then Sign In.',
+        };
+      }
       if (data.user) {
         setUser(data.user);
         await fetchProfile(data.user.id);

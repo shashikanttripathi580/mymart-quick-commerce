@@ -129,27 +129,30 @@ export async function getActivePromotions(): Promise<Promotion[]> {
 /* ADDRESSES                                                                  */
 /* -------------------------------------------------------------------------- */
 export async function getCustomerAddresses(): Promise<CustomerAddress[]> {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user || !isSupabaseConfigured) {
+  if (!isSupabaseConfigured) {
     return localAddresses;
+  }
+
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) {
+    return [];
   }
 
   const { data, error } = await supabase
     .from('customer_addresses')
     .select('*')
-    .eq('user_id', user.id)
+    .eq('user_id', session.user.id)
     .order('is_default', { ascending: false })
     .order('created_at', { ascending: false });
 
-  if (error || !data) return localAddresses;
+  if (error || !data) return [];
   return data as CustomerAddress[];
 }
 
 export async function addCustomerAddress(
   address: Omit<CustomerAddress, 'id' | 'user_id' | 'created_at'>
 ): Promise<CustomerAddress> {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user || !isSupabaseConfigured) {
+  if (!isSupabaseConfigured) {
     const newAddr: CustomerAddress = {
       id: `addr-${Date.now()}`,
       user_id: 'cust-demo',
@@ -163,17 +166,22 @@ export async function addCustomerAddress(
     return newAddr;
   }
 
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) {
+    throw new Error('Please sign in first to save a delivery address.');
+  }
+
   // If new address is default, unset existing defaults first
   if (address.is_default) {
     await supabase
       .from('customer_addresses')
       .update({ is_default: false })
-      .eq('user_id', user.id);
+      .eq('user_id', session.user.id);
   }
 
   const { data, error } = await supabase
     .from('customer_addresses')
-    .insert([{ ...address, user_id: user.id }])
+    .insert([{ ...address, user_id: session.user.id }])
     .select()
     .single();
 
@@ -195,15 +203,13 @@ export async function deleteCustomerAddress(id: string): Promise<void> {
 /* ORDERS (ATOMIC CHECKOUT RPC)                                               */
 /* -------------------------------------------------------------------------- */
 export async function placeOrder(payload: PlaceOrderPayload): Promise<{ order_id: string; order_number: string }> {
-  const { data: { user } } = await supabase.auth.getUser();
-
-  if (!isSupabaseConfigured || !user) {
+  if (!isSupabaseConfigured) {
     // Demo mode order placement
     const newOrderNumber = `MYM-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
     const newOrder: Order = {
       id: `ord-${Date.now()}`,
       order_number: newOrderNumber,
-      user_id: user?.id || 'demo-user',
+      user_id: 'demo-user',
       address_snapshot: localAddresses[0],
       subtotal_paise: 29800,
       delivery_fee_paise: 0,
@@ -221,6 +227,11 @@ export async function placeOrder(payload: PlaceOrderPayload): Promise<{ order_id
     return { order_id: newOrder.id, order_number: newOrder.order_number };
   }
 
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) {
+    throw new Error('Please sign in with a confirmed account before placing an order.');
+  }
+
   // Call PostgreSQL Atomic RPC
   const { data, error } = await supabase.rpc('place_order', {
     p_address_id: payload.address_id,
@@ -235,25 +246,33 @@ export async function placeOrder(payload: PlaceOrderPayload): Promise<{ order_id
 }
 
 export async function getCustomerOrders(): Promise<Order[]> {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user || !isSupabaseConfigured) {
+  if (!isSupabaseConfigured) {
     return localCustomerOrders;
+  }
+
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) {
+    return [];
   }
 
   const { data, error } = await supabase
     .from('orders')
     .select('*, order_items(*)')
-    .eq('user_id', user.id)
+    .eq('user_id', session.user.id)
     .order('created_at', { ascending: false });
 
-  if (error || !data) return localCustomerOrders;
+  if (error || !data) return [];
   return data as Order[];
 }
 
 export async function getOrderById(orderId: string): Promise<Order | null> {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user || !isSupabaseConfigured) {
+  if (!isSupabaseConfigured) {
     return localCustomerOrders.find((o) => o.id === orderId) || null;
+  }
+
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) {
+    return null;
   }
 
   const { data, error } = await supabase

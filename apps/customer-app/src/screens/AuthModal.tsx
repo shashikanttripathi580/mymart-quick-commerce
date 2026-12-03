@@ -48,6 +48,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onSuccess }) => {
       }
       if (!isValidIndianMobile(phone)) {
         setErrorMsg('Please enter a valid 10-digit Indian phone number');
+        return;
       }
     }
 
