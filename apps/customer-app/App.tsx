@@ -51,79 +51,115 @@ export function CustomerApp() {
   const { getTotalCount } = useCartStore();
   const cartTotalCount = getTotalCount();
 
-  const handleSelectCategory = (cat: Category) => {
-    setSelectedCategoryFromHome(cat);
-    setActiveTab('categories');
+  const navigateToTab = (tab: TabType) => {
+    setSearchModalOpen(false);
+    setCheckoutScreenOpen(false);
+    setTrackingOrderId(null);
+    setActiveTab(tab);
   };
 
-  const handleOrderPlaced = (orderId: string, orderNumber: string) => {
+  const handleSelectCategory = (cat: Category) => {
+    setSelectedCategoryFromHome(cat);
+    navigateToTab('categories');
+  };
+
+  const handleOrderPlaced = (orderId: string, _orderNumber: string) => {
     setCheckoutScreenOpen(false);
+    setActiveTab('orders');
     setTrackingOrderId(orderId);
   };
 
-  const isHomeTab = activeTab === 'home';
+  const isHomeHeaderVisible =
+    activeTab === 'home' && !searchModalOpen && !checkoutScreenOpen && !trackingOrderId;
 
   return (
-    <SafeAreaView style={[styles.safeArea, isHomeTab && styles.safeAreaDarkHeader]}>
+    <SafeAreaView style={[styles.safeArea, isHomeHeaderVisible && styles.safeAreaDarkHeader]}>
       <StatusBar
-        barStyle={isHomeTab ? 'light-content' : 'dark-content'}
-        backgroundColor={isHomeTab ? '#362520' : '#ffffff'}
+        barStyle={isHomeHeaderVisible ? 'light-content' : 'dark-content'}
+        backgroundColor={isHomeHeaderVisible ? '#362520' : '#ffffff'}
         translucent={false}
       />
       <View style={styles.container}>
-        {/* Main Tab Screen Content */}
+        {/* Main Content Area (Active Tab, or Search / Checkout / Tracking above the bottom Tab Bar) */}
         <View style={styles.content}>
-          {activeTab === 'home' && (
-            <HomeScreen
-              onSelectProduct={(p) => setSelectedProduct(p)}
-              onOpenSearch={() => setSearchModalOpen(true)}
-              onOpenCart={() => setActiveTab('cart')}
-              onSelectCategory={handleSelectCategory}
-              onOpenAddressSelector={() => setAddressModalOpen(true)}
-              selectedAddressText={
-                selectedAddress
-                  ? `${selectedAddress.area}, ${selectedAddress.city} - ${selectedAddress.pincode}`
-                  : 'Indiranagar, Bengaluru - 560038'
-              }
+          {searchModalOpen ? (
+            <SearchScreen
+              onClose={() => setSearchModalOpen(false)}
+              onSelectProduct={(p) => {
+                setSearchModalOpen(false);
+                setSelectedProduct(p);
+              }}
             />
-          )}
+          ) : checkoutScreenOpen ? (
+            <CheckoutScreen
+              onBack={() => setCheckoutScreenOpen(false)}
+              onOrderPlaced={handleOrderPlaced}
+              onManageAddresses={() => setAddressModalOpen(true)}
+              onRequireAuth={() => setAuthModalOpen(true)}
+            />
+          ) : trackingOrderId ? (
+            <OrderTrackingScreen
+              orderId={trackingOrderId}
+              onBackToHome={() => {
+                setTrackingOrderId(null);
+                setActiveTab('home');
+              }}
+            />
+          ) : (
+            <>
+              {activeTab === 'home' && (
+                <HomeScreen
+                  onSelectProduct={(p) => setSelectedProduct(p)}
+                  onOpenSearch={() => setSearchModalOpen(true)}
+                  onOpenCart={() => navigateToTab('cart')}
+                  onSelectCategory={handleSelectCategory}
+                  onOpenAddressSelector={() => setAddressModalOpen(true)}
+                  selectedAddressText={
+                    selectedAddress
+                      ? `${selectedAddress.area}, ${selectedAddress.city} - ${selectedAddress.pincode}`
+                      : 'Indiranagar, Bengaluru - 560038'
+                  }
+                />
+              )}
 
-          {activeTab === 'categories' && (
-            <CategoriesScreen
-              initialCategoryId={selectedCategoryFromHome?.id}
-              onSelectProduct={(p) => setSelectedProduct(p)}
-              onOpenCart={() => setActiveTab('cart')}
-            />
-          )}
+              {activeTab === 'categories' && (
+                <CategoriesScreen
+                  initialCategoryId={selectedCategoryFromHome?.id}
+                  onSelectProduct={(p) => setSelectedProduct(p)}
+                  onOpenCart={() => navigateToTab('cart')}
+                />
+              )}
 
-          {activeTab === 'cart' && (
-            <CartScreen
-              onProceedToCheckout={() => setCheckoutScreenOpen(true)}
-              onExploreProducts={() => setActiveTab('home')}
-            />
-          )}
+              {activeTab === 'cart' && (
+                <CartScreen
+                  onProceedToCheckout={() => setCheckoutScreenOpen(true)}
+                  onExploreProducts={() => navigateToTab('home')}
+                />
+              )}
 
-          {activeTab === 'orders' && (
-            <OrdersListScreen
-              onTrackOrder={(id) => setTrackingOrderId(id)}
-              onExploreProducts={() => setActiveTab('home')}
-            />
-          )}
+              {activeTab === 'orders' && (
+                <OrdersListScreen
+                  onTrackOrder={(id) => setTrackingOrderId(id)}
+                  onExploreProducts={() => navigateToTab('home')}
+                />
+              )}
 
-          {activeTab === 'profile' && (
-            <ProfileScreen
-              onOpenOrders={() => setActiveTab('orders')}
-              onOpenAddresses={() => setAddressModalOpen(true)}
-              onOpenAuth={() => setAuthModalOpen(true)}
-            />
+              {activeTab === 'profile' && (
+                <ProfileScreen
+                  onOpenOrders={() => navigateToTab('orders')}
+                  onOpenAddresses={() => setAddressModalOpen(true)}
+                  onOpenAuth={() => setAuthModalOpen(true)}
+                />
+              )}
+            </>
           )}
         </View>
 
-        {/* Bottom Tab Bar */}
+        {/* Bottom Tab Bar — always anchored at the bottom */}
         <View style={styles.tabBar}>
           <TouchableOpacity
             activeOpacity={0.8}
-            onPress={() => setActiveTab('home')}
+            onPress={() => navigateToTab('home')}
             style={styles.tabItem}
           >
             <Text style={[styles.tabIcon, activeTab === 'home' && styles.tabIconActive]}>
@@ -136,7 +172,7 @@ export function CustomerApp() {
 
           <TouchableOpacity
             activeOpacity={0.8}
-            onPress={() => setActiveTab('categories')}
+            onPress={() => navigateToTab('categories')}
             style={styles.tabItem}
           >
             <Text style={[styles.tabIcon, activeTab === 'categories' && styles.tabIconActive]}>
@@ -151,7 +187,7 @@ export function CustomerApp() {
 
           <TouchableOpacity
             activeOpacity={0.8}
-            onPress={() => setActiveTab('cart')}
+            onPress={() => navigateToTab('cart')}
             style={styles.tabItem}
           >
             <View style={styles.cartTabIconWrapper}>
@@ -171,7 +207,7 @@ export function CustomerApp() {
 
           <TouchableOpacity
             activeOpacity={0.8}
-            onPress={() => setActiveTab('orders')}
+            onPress={() => navigateToTab('orders')}
             style={styles.tabItem}
           >
             <Text style={[styles.tabIcon, activeTab === 'orders' && styles.tabIconActive]}>
@@ -184,7 +220,7 @@ export function CustomerApp() {
 
           <TouchableOpacity
             activeOpacity={0.8}
-            onPress={() => setActiveTab('profile')}
+            onPress={() => navigateToTab('profile')}
             style={styles.tabItem}
           >
             <Text style={[styles.tabIcon, activeTab === 'profile' && styles.tabIconActive]}>
@@ -196,44 +232,15 @@ export function CustomerApp() {
           </TouchableOpacity>
         </View>
 
-        {/* Product Details Modal */}
+        {/* True Bottom-Sheet Overlay Modals (position: 'absolute' over entire screen) */}
         {selectedProduct && (
           <ProductDetailModal
             product={selectedProduct}
             onClose={() => setSelectedProduct(null)}
             onOpenCart={() => {
               setSelectedProduct(null);
-              setActiveTab('cart');
+              navigateToTab('cart');
             }}
-          />
-        )}
-
-        {/* Search Screen Modal */}
-        {searchModalOpen && (
-          <SearchScreen
-            onClose={() => setSearchModalOpen(false)}
-            onSelectProduct={(p) => {
-              setSearchModalOpen(false);
-              setSelectedProduct(p);
-            }}
-          />
-        )}
-
-        {/* Checkout Screen Modal */}
-        {checkoutScreenOpen && (
-          <CheckoutScreen
-            onBack={() => setCheckoutScreenOpen(false)}
-            onOrderPlaced={handleOrderPlaced}
-            onManageAddresses={() => setAddressModalOpen(true)}
-            onRequireAuth={() => setAuthModalOpen(true)}
-          />
-        )}
-
-        {/* Order Tracking Modal */}
-        {trackingOrderId && (
-          <OrderTrackingScreen
-            orderId={trackingOrderId}
-            onBackToHome={() => setTrackingOrderId(null)}
           />
         )}
 
