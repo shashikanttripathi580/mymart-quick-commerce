@@ -68,6 +68,7 @@ export function CustomerApp() {
       <StatusBar
         barStyle={isHomeTab ? 'light-content' : 'dark-content'}
         backgroundColor={isHomeTab ? '#362520' : '#ffffff'}
+        translucent={false}
       />
       <View style={styles.container}>
         {/* Main Tab Screen Content */}
@@ -273,7 +274,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#ffffff',
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
   safeAreaDarkHeader: {
     backgroundColor: '#362520',

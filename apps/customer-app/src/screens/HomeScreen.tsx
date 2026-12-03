@@ -244,8 +244,8 @@ const styles = StyleSheet.create({
   topHeader: {
     backgroundColor: '#362520',
     paddingHorizontal: 14,
-    paddingTop: 10,
-    paddingBottom: 14,
+    paddingTop: 6,
+    paddingBottom: 11,
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(16, 185, 129, 0.25)',
   },
@@ -269,8 +269,8 @@ const styles = StyleSheet.create({
   addressRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 8,
-    marginBottom: 10,
+    marginTop: 5,
+    marginBottom: 8,
     gap: 5,
   },
   addressPin: {
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     borderRadius: 12,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 8.5,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.08,
