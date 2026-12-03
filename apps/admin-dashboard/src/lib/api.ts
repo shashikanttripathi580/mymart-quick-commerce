@@ -722,9 +722,10 @@ export function subscribeToOrders(
     };
   }
 
-  // Supabase Realtime channel
+  // Supabase Realtime channel (unique name per listener so layout & pages don't collide)
+  const channelName = `orders_realtime_${Math.random().toString(36).slice(2, 8)}`;
   const channel = supabase
-    .channel('orders_realtime_feed')
+    .channel(channelName)
     .on(
       'postgres_changes',
       { event: 'INSERT', schema: 'public', table: 'orders' },

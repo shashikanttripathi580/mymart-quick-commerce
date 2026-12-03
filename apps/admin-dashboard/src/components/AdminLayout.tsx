@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   LayoutDashboard,
   ShoppingBag,
@@ -11,35 +12,82 @@ import {
   LogOut,
   Menu,
   X,
-  Radio,
   Store,
   ChevronRight,
   ShieldCheck,
   Zap,
   Smartphone,
+  Bell,
+  BellOff,
+  ArrowRight,
 } from 'lucide-react';
+import { Order, formatPaiseToRupees } from '@mymart/shared';
 import { useAuth } from '../context/AuthContext';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
-import { getStoreSettings, updateStoreSettings } from '../lib/api';
+import {
+  getStoreSettings,
+  updateStoreSettings,
+  getOrders,
+  subscribeToOrders,
+} from '../lib/api';
+import {
+  unlockOrderAudio,
+  playNewOrderRing,
+  vibrateForNewOrder,
+  requestBrowserNotificationPermission,
+  showNewOrderBrowserNotification,
+} from '../lib/order-alerts';
 import { MegaMartLogo } from './MegaMartLogo';
 
 export const AdminLayout: React.FC = () => {
-  const { user, profile, logout, isDemoMode } = useAuth();
+  const { profile, logout, isDemoMode } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const queryClient = useQueryClient();
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isStoreOpen, setIsStoreOpen] = useState(true);
   const [isTogglingStore, setIsTogglingStore] = useState(false);
   const [realtimeConnected, setRealtimeConnected] = useState(true);
 
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    return localStorage.getItem('megamart_sound_alerts') !== 'false';
+  });
+  const [alertQueue, setAlertQueue] = useState<Order[]>([]);
+  const seenOrderIdsRef = useRef<Set<string>>(new Set());
+  const soundEnabledRef = useRef(soundEnabled);
+  soundEnabledRef.current = soundEnabled;
+
+  // Live count of unconfirmed ('placed') orders for sidebar badge
+  const { data: placedOrders = [] } = useQuery({
+    queryKey: ['orders', 'placed'],
+    queryFn: () => getOrders('placed'),
+    refetchInterval: 30000,
+  });
+  const placedCount = placedOrders.length;
+
   useEffect(() => {
-    // Fetch initial store status
+    placedOrders.forEach((o) => seenOrderIdsRef.current.add(o.id));
+  }, [placedOrders]);
+
+  // Silently unlock Web Audio on first click/tap anywhere in the dashboard
+  useEffect(() => {
+    const handleFirstInteraction = () => {
+      if (soundEnabledRef.current) {
+        void unlockOrderAudio();
+      }
+    };
+    window.addEventListener('pointerdown', handleFirstInteraction, { once: true });
+    return () => window.removeEventListener('pointerdown', handleFirstInteraction);
+  }, []);
+
+  useEffect(() => {
     getStoreSettings()
       .then((settings) => {
         setIsStoreOpen(settings.is_store_open);
       })
       .catch(console.error);
 
-    // Setup Supabase Realtime channel status
     if (isSupabaseConfigured && !isDemoMode) {
       const channel = supabase.channel('system_status');
       channel.subscribe((status) => {
@@ -50,6 +98,112 @@ export const AdminLayout: React.FC = () => {
       };
     }
   }, [isDemoMode]);
+
+  const handleToggleSoundAlerts = async () => {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    localStorage.setItem('megamart_sound_alerts', String(next));
+    if (next) {
+      await unlockOrderAudio();
+      await requestBrowserNotificationPermission();
+      await playNewOrderRing();
+    }
+  };
+
+  const dismissAlert = useCallback((orderId: string) => {
+    setAlertQueue((prev) => prev.filter((o) => o.id !== orderId));
+  }, []);
+
+  const handleViewAlertOrder = useCallback(
+    (orderId: string) => {
+      dismissAlert(orderId);
+      navigate(`/orders?id=${orderId}`);
+    },
+    [dismissAlert, navigate]
+  );
+
+  // Global Realtime listener for new customer orders across all admin pages
+  useEffect(() => {
+    const unsubscribe = subscribeToOrders(
+      (newOrder) => {
+        queryClient.invalidateQueries({ queryKey: ['orders'] });
+        queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+
+        if (!newOrder?.id || seenOrderIdsRef.current.has(newOrder.id)) {
+          return;
+        }
+        seenOrderIdsRef.current.add(newOrder.id);
+
+        setAlertQueue((prev) => [newOrder, ...prev.filter((o) => o.id !== newOrder.id)]);
+
+        if (soundEnabledRef.current) {
+          void playNewOrderRing();
+          vibrateForNewOrder();
+        }
+
+        const customerName =
+          typeof newOrder.address_snapshot === 'object' && newOrder.address_snapshot
+            ? (newOrder.address_snapshot as { full_name?: string; recipient_name?: string })
+                .full_name ||
+              (newOrder.address_snapshot as { recipient_name?: string }).recipient_name
+            : undefined;
+
+        showNewOrderBrowserNotification({
+          orderId: newOrder.id,
+          orderNumber: newOrder.order_number || 'New Order',
+          totalText: formatPaiseToRupees(newOrder.total_paise || 0),
+          customerName,
+          onClick: () => handleViewAlertOrder(newOrder.id),
+        });
+      },
+      (updatedOrder) => {
+        queryClient.invalidateQueries({ queryKey: ['orders'] });
+        queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+
+        if (updatedOrder?.id && updatedOrder.order_status !== 'placed') {
+          setAlertQueue((prev) => prev.filter((o) => o.id !== updatedOrder.id));
+        }
+      }
+    );
+
+    return () => {
+      unsubscribe();
+    };
+  }, [queryClient, handleViewAlertOrder]);
+
+  // Repeat chime & vibrate every 8s while unacknowledged new orders remain
+  useEffect(() => {
+    if (alertQueue.length === 0 || !soundEnabled) return;
+
+    const interval = window.setInterval(() => {
+      void playNewOrderRing();
+      vibrateForNewOrder();
+    }, 8000);
+
+    return () => window.clearInterval(interval);
+  }, [alertQueue.length, soundEnabled]);
+
+  // Flash browser tab title when new orders are waiting
+  useEffect(() => {
+    const baseTitle = 'Mega Mart - Owner & Admin Dashboard';
+    if (alertQueue.length === 0) {
+      document.title = baseTitle;
+      return;
+    }
+
+    let toggle = false;
+    const timer = window.setInterval(() => {
+      toggle = !toggle;
+      document.title = toggle
+        ? `(${alertQueue.length}) NEW ORDER! - Mega Mart`
+        : baseTitle;
+    }, 1000);
+
+    return () => {
+      window.clearInterval(timer);
+      document.title = baseTitle;
+    };
+  }, [alertQueue.length]);
 
   const handleToggleStore = async () => {
     setIsTogglingStore(true);
@@ -71,7 +225,7 @@ export const AdminLayout: React.FC = () => {
 
   const navItems = [
     { to: '/', label: 'Overview', icon: LayoutDashboard, exact: true },
-    { to: '/orders', label: 'Orders', icon: ShoppingBag },
+    { to: '/orders', label: 'Orders', icon: ShoppingBag, badge: placedCount },
     { to: '/products', label: 'Products', icon: Package },
     { to: '/categories', label: 'Categories', icon: Tags },
     { to: '/inventory', label: 'Inventory', icon: Layers },
@@ -79,6 +233,8 @@ export const AdminLayout: React.FC = () => {
     { to: '/settings', label: 'Store Settings', icon: Settings },
     { to: '/customer-preview', label: 'Customer App', icon: Smartphone },
   ];
+
+  const latestAlert = alertQueue[0];
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
@@ -102,15 +258,22 @@ export const AdminLayout: React.FC = () => {
               to={item.to}
               end={item.exact}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all ${
+                `flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all ${
                   isActive
                     ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
                     : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
                 }`
               }
             >
-              <item.icon className="w-5 h-5 flex-shrink-0" />
-              <span>{item.label}</span>
+              <div className="flex items-center gap-3">
+                <item.icon className="w-5 h-5 flex-shrink-0" />
+                <span>{item.label}</span>
+              </div>
+              {item.badge !== undefined && item.badge > 0 && (
+                <span className="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-rose-500 text-white animate-pulse">
+                  {item.badge}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -189,12 +352,37 @@ export const AdminLayout: React.FC = () => {
               <span className="text-slate-400">Mega Mart Dashboard</span>
               <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
               <span className="text-slate-800 font-semibold capitalize">
-                {window.location.pathname.replace('/', '') || 'Overview'}
+                {location.pathname.replace('/', '') || 'Overview'}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 md:gap-4">
+          <div className="flex items-center gap-2.5 md:gap-3">
+            {/* Sound & Browser Alerts Toggle */}
+            <button
+              type="button"
+              onClick={handleToggleSoundAlerts}
+              title={
+                soundEnabled
+                  ? 'Order sound & popup alerts enabled (click to mute or test)'
+                  : 'Order sound alerts muted (click to enable)'
+              }
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold border transition ${
+                soundEnabled
+                  ? 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100'
+                  : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200'
+              }`}
+            >
+              {soundEnabled ? (
+                <Bell className="w-3.5 h-3.5 text-amber-600" />
+              ) : (
+                <BellOff className="w-3.5 h-3.5 text-slate-400" />
+              )}
+              <span className="hidden sm:inline">
+                {soundEnabled ? 'Order Alerts On' : 'Alerts Muted'}
+              </span>
+            </button>
+
             {/* View Customer App Live Link */}
             <NavLink
               to="/customer-preview"
@@ -203,17 +391,31 @@ export const AdminLayout: React.FC = () => {
               title="Open Customer Mobile App View in new tab"
             >
               <Smartphone className="w-3.5 h-3.5 text-emerald-400" />
-              <span>📱 Customer App</span>
+              <span>Customer App</span>
             </NavLink>
 
             {/* Realtime Connection Status Pill */}
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <div
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${
+                realtimeConnected
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  : 'bg-amber-50 text-amber-700 border-amber-200'
+              }`}
+            >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                {realtimeConnected && (
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                )}
+                <span
+                  className={`relative inline-flex rounded-full h-2 w-2 ${
+                    realtimeConnected ? 'bg-emerald-500' : 'bg-amber-500'
+                  }`}
+                ></span>
               </span>
-              <span className="hidden sm:inline">Supabase Realtime Live</span>
-              <span className="sm:hidden">Live</span>
+              <span className="hidden sm:inline">
+                {realtimeConnected ? 'Supabase Realtime Live' : 'Reconnecting...'}
+              </span>
+              <span className="sm:hidden">{realtimeConnected ? 'Live' : '...'}</span>
             </div>
 
             {/* Demo Mode Badge if active */}
@@ -249,6 +451,50 @@ export const AdminLayout: React.FC = () => {
         </main>
       </div>
 
+      {/* Floating New Order Alert Popup Card (works on every admin page) */}
+      {latestAlert && (
+        <div className="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 bg-slate-900 text-white rounded-2xl shadow-2xl border-2 border-emerald-500 p-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 animate-pulse">
+                <Bell className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
+                  New Order Arrived {alertQueue.length > 1 ? `(+${alertQueue.length - 1} more)` : ''}
+                </p>
+                <p className="text-base font-black text-white">
+                  {latestAlert.order_number} • {formatPaiseToRupees(latestAlert.total_paise || 0)}
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => dismissAlert(latestAlert.id)}
+              title="Silence & dismiss"
+              className="p-1 text-slate-400 hover:text-white rounded-lg"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="mt-3 flex items-center gap-2">
+            <button
+              onClick={() => handleViewAlertOrder(latestAlert.id)}
+              className="flex-1 py-2 px-3 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition"
+            >
+              <span>View &amp; Accept Order</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={() => dismissAlert(latestAlert.id)}
+              className="py-2 px-3 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl transition"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Mobile Sidebar Modal */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 md:hidden flex">
@@ -274,15 +520,22 @@ export const AdminLayout: React.FC = () => {
                   end={item.exact}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all ${
+                    `flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all ${
                       isActive
                         ? 'bg-emerald-600 text-white'
                         : 'text-slate-400 hover:text-white hover:bg-slate-800'
                     }`
                   }
                 >
-                  <item.icon className="w-5 h-5" />
-                  <span>{item.label}</span>
+                  <div className="flex items-center gap-3">
+                    <item.icon className="w-5 h-5" />
+                    <span>{item.label}</span>
+                  </div>
+                  {item.badge !== undefined && item.badge > 0 && (
+                    <span className="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-rose-500 text-white">
+                      {item.badge}
+                    </span>
+                  )}
                 </NavLink>
               ))}
             </nav>
