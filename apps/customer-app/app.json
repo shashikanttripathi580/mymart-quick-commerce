@@ -3,7 +3,11 @@
     "name": "MyMart Grocery",
     "slug": "mymart-customer-app",
     "version": "1.0.0",
-    "platforms": ["android", "ios", "web"],
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -35,8 +39,9 @@
     },
     "extra": {
       "eas": {
-        "projectId": "mymart-delivery-android"
+        "projectId": "e7e6b6d3-d8c3-4490-80eb-b58c17120ce4"
       }
-    }
+    },
+    "owner": "shashikanttripathi"
   }
 }
