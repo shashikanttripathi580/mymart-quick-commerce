@@ -36,6 +36,12 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "e7e6b6d3-d8c3-4490-80eb-b58c17120ce4"
+      }
+    },
+    "owner": "shashikanttripathi"
   }
 }
