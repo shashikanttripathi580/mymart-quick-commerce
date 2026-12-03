@@ -224,7 +224,7 @@ export const Settings: React.FC = () => {
                 required
                 value={storeName}
                 onChange={(e) => setStoreName(e.target.value)}
-                placeholder="MyMart Quick Commerce"
+                placeholder="Mega Mart Quick Commerce"
                 className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
               />
             </div>
@@ -255,7 +255,7 @@ export const Settings: React.FC = () => {
                   type="email"
                   value={supportEmail}
                   onChange={(e) => setSupportEmail(e.target.value)}
-                  placeholder="support@mymartdelivery.in"
+                  placeholder="support@megamart.in"
                   className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
               </div>

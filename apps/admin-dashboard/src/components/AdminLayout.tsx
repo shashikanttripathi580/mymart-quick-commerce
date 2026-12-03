@@ -21,6 +21,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { getStoreSettings, updateStoreSettings } from '../lib/api';
+import { MegaMartLogo } from './MegaMartLogo';
 
 export const AdminLayout: React.FC = () => {
   const { user, profile, logout, isDemoMode } = useAuth();
@@ -85,16 +86,11 @@ export const AdminLayout: React.FC = () => {
       <aside className="hidden md:flex flex-col w-64 bg-slate-900 text-white flex-shrink-0 min-h-screen border-r border-slate-800">
         {/* Brand Header */}
         <div className="p-6 border-b border-slate-800 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-green-400 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 font-black text-xl">
-              M
-            </div>
-            <div>
-              <h1 className="font-extrabold text-base tracking-tight text-white flex items-center gap-1.5">
-                MyMart <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Owner</span>
-              </h1>
-              <p className="text-xs text-slate-400">Quick Commerce Hub</p>
-            </div>
+          <div className="flex items-center gap-2.5">
+            <MegaMartLogo size="md" variant="dark" />
+            <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+              Owner
+            </span>
           </div>
         </div>
 
@@ -190,7 +186,7 @@ export const AdminLayout: React.FC = () => {
             </button>
 
             <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
-              <span className="text-slate-400">MyMart Dashboard</span>
+              <span className="text-slate-400">Mega Mart Dashboard</span>
               <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
               <span className="text-slate-800 font-semibold capitalize">
                 {window.location.pathname.replace('/', '') || 'Overview'}
@@ -262,7 +258,7 @@ export const AdminLayout: React.FC = () => {
           />
           <div className="relative flex flex-col w-72 bg-slate-900 text-white h-full z-10 p-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-              <span className="font-extrabold text-lg text-white">MyMart Owner</span>
+              <MegaMartLogo size="sm" variant="dark" />
               <button
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-1.5 text-slate-400 hover:text-white"

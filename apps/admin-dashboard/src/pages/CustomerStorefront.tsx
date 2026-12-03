@@ -33,6 +33,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { MegaMartLogo } from '../components/MegaMartLogo';
 import {
   getCategories,
   getProducts,
@@ -265,15 +266,13 @@ export const CustomerStorefront: React.FC = () => {
         } bg-white text-slate-800 flex flex-col min-h-[780px]`}
       >
         {/* Customer App Top Header */}
-        <div className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white px-4 pt-4 pb-3 shadow-md">
+        <div className="bg-[#362520] text-white px-4 pt-4 pb-3 shadow-md border-b border-emerald-700/40">
           {/* Brand & Delivery ETA */}
           <div className="flex items-center justify-between mb-2">
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-xl font-black tracking-tight text-white flex items-center gap-1">
-                  ⚡ My<span className="text-yellow-300">Mart</span>
-                </span>
-                <span className="bg-yellow-400 text-slate-900 text-[10px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-wider">
+              <div className="flex items-center gap-2">
+                <MegaMartLogo size="sm" variant="dark" />
+                <span className="bg-amber-400 text-slate-900 text-[10px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-wider">
                   10 Mins
                 </span>
               </div>

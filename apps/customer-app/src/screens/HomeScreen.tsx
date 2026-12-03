@@ -20,6 +20,7 @@ import {
 import { ProductCard } from '../components/ProductCard';
 import { CategoryPill } from '../components/CategoryPill';
 import { BannerCarousel } from '../components/BannerCarousel';
+import { MegaMartLogo } from '../components/MegaMartLogo';
 import { useCartStore } from '../store/cartStore';
 
 interface HomeScreenProps {
@@ -75,16 +76,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   return (
     <View style={styles.container}>
-      {/* Top Header Bar */}
+      {/* Top Brand + Header Bar */}
+      <View style={styles.brandBanner}>
+        <MegaMartLogo />
+        <View style={styles.deliveryBadge}>
+          <Text style={styles.deliveryBadgeText}>⚡ 10-15 MINS</Text>
+        </View>
+      </View>
       <View style={styles.header}>
         <TouchableOpacity
           onPress={onOpenAddressSelector}
           activeOpacity={0.8}
           style={styles.addressWrapper}
         >
-          <View style={styles.deliveryBadge}>
-            <Text style={styles.deliveryBadgeText}>⚡ 10-15 MINS</Text>
-          </View>
           <View style={styles.addressRow}>
             <Text style={styles.addressText} numberOfLines={1}>
               {selectedAddressText || 'Delivering to Bengaluru - 560038'}
@@ -236,9 +240,18 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#ffffff',
   },
+  brandBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 8,
+    backgroundColor: '#362520',
+  },
   header: {
     paddingHorizontal: 16,
-    paddingTop: 12,
+    paddingTop: 10,
     paddingBottom: 6,
     backgroundColor: '#ffffff',
   },

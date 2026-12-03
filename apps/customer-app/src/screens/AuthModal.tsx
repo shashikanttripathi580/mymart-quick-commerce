@@ -88,7 +88,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onSuccess }) => {
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.title}>
-            {mode === 'signin' ? 'Sign In to MyMart' : 'Create Customer Account'}
+            {mode === 'signin' ? 'Sign In to Mega Mart' : 'Create Customer Account'}
           </Text>
           <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
             <Text style={styles.closeBtnText}>✕</Text>

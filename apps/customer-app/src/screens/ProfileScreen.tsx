@@ -38,7 +38,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   };
 
   const handleEmailSupport = () => {
-    const email = storeSettings?.support_email || 'support@mymartdelivery.in';
+    const email = storeSettings?.support_email || 'support@megamart.in';
     Linking.openURL(`mailto:${email}`).catch(() => {
       Alert.alert('Customer Care', `Email us at: ${email}`);
     });
@@ -62,7 +62,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </Text>
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={styles.userName}>{profile?.full_name || 'MyMart Customer'}</Text>
+                <Text style={styles.userName}>{profile?.full_name || 'Mega Mart Customer'}</Text>
                 <Text style={styles.userEmail}>{user?.email}</Text>
                 {profile?.phone ? (
                   <Text style={styles.userPhone}>+91 {profile.phone}</Text>
@@ -71,7 +71,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </View>
           ) : (
             <View style={styles.guestBox}>
-              <Text style={styles.guestTitle}>Welcome to MyMart</Text>
+              <Text style={styles.guestTitle}>Welcome to Mega Mart</Text>
               <Text style={styles.guestSubtitle}>
                 Sign in to manage addresses, view order history, and save preferences.
               </Text>
@@ -123,7 +123,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <View style={styles.menuContent}>
               <Text style={styles.menuLabel}>Email Support</Text>
               <Text style={styles.menuSub}>
-                {storeSettings?.support_email || 'support@mymartdelivery.in'}
+                {storeSettings?.support_email || 'support@megamart.in'}
               </Text>
             </View>
             <Text style={styles.menuArrow}>Email</Text>
@@ -138,7 +138,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         )}
 
         <View style={styles.footer}>
-          <Text style={styles.footerText}>MyMart Quick Commerce v1.0.0</Text>
+          <Text style={styles.footerText}>Mega Mart Quick Commerce v1.0.0</Text>
           <Text style={styles.footerSub}>Superfast 10-15 minute grocery deliveries</Text>
         </View>
       </ScrollView>

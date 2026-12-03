@@ -119,7 +119,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <Text style={styles.guaranteeIcon}>🛡️</Text>
                 <View>
                   <Text style={styles.guaranteeTitle}>Authentic & Fresh</Text>
-                  <Text style={styles.guaranteeDesc}>100% quality guarantee from MyMart</Text>
+                  <Text style={styles.guaranteeDesc}>100% quality guarantee from Mega Mart</Text>
                 </View>
               </View>
               <View style={styles.guaranteeItem}>

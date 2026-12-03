@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, Mail, Lock, AlertCircle, Loader2, Zap, HelpCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { isSupabaseConfigured } from '../lib/supabase';
+import { MegaMartLogo } from '../components/MegaMartLogo';
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -42,15 +43,15 @@ export const Login: React.FC = () => {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-850 to-slate-950 flex flex-col justify-center items-center p-4">
       <div className="w-full max-w-md">
         {/* Logo and Brand Title */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 to-green-400 text-white shadow-xl shadow-emerald-500/20 mb-3">
-            <span className="font-black text-2xl">M</span>
+        <div className="text-center mb-8 flex flex-col items-center">
+          <div className="mb-3">
+            <MegaMartLogo size="lg" variant="dark" showTagline />
           </div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight">
-            MyMart Owner Dashboard
+          <h1 className="text-xl font-extrabold text-white tracking-tight">
+            Owner &amp; Admin Dashboard
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Store Management, Realtime Orders & Inventory
+            Store Management, Realtime Orders &amp; Inventory
           </p>
         </div>
 
@@ -85,7 +86,7 @@ export const Login: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="owner@mymartdelivery.in"
+                  placeholder="admin@megamart.com"
                   className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition"
                 />
               </div>

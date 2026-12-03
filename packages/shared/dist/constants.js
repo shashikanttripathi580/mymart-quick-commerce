@@ -65,10 +65,10 @@ export const VALID_STATUS_TRANSITIONS = {
     cancelled: [],
 };
 export const DEFAULT_STORE_SETTINGS = {
-    store_name: 'MyMart Quick Commerce',
-    logo_url: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80',
+    store_name: 'Mega Mart',
+    logo_url: 'https://mymegamart.vercel.app/logo.png',
     support_phone: '+91 9876543210',
-    support_email: 'support@mymartdelivery.in',
+    support_email: 'support@megamart.in',
     delivery_fee_paise: 2500, // ₹25
     minimum_order_paise: 9900, // ₹99
     free_delivery_threshold_paise: 24900, // ₹249
