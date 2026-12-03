@@ -32,7 +32,7 @@
       "sort_order": 1,
       "is_active": true,
       "created_at": "2026-11-22T08:15:49.994Z",
-      "product_count": 5
+      "product_count": 9
     },
     {
       "id": "c1000000-0000-0000-0000-000000000002",
@@ -43,7 +43,7 @@
       "sort_order": 2,
       "is_active": true,
       "created_at": "2026-11-22T08:15:49.996Z",
-      "product_count": 5
+      "product_count": 8
     },
     {
       "id": "c1000000-0000-0000-0000-000000000003",
@@ -54,7 +54,7 @@
       "sort_order": 3,
       "is_active": true,
       "created_at": "2026-11-22T08:15:49.996Z",
-      "product_count": 4
+      "product_count": 5
     },
     {
       "id": "c1000000-0000-0000-0000-000000000004",
@@ -76,7 +76,7 @@
       "sort_order": 5,
       "is_active": true,
       "created_at": "2026-11-22T08:15:49.996Z",
-      "product_count": 4
+      "product_count": 6
     },
     {
       "id": "c1000000-0000-0000-0000-000000000006",
@@ -98,7 +98,7 @@
       "sort_order": 7,
       "is_active": true,
       "created_at": "2026-11-22T08:15:49.996Z",
-      "product_count": 3
+      "product_count": 2
     },
     {
       "id": "c1000000-0000-0000-0000-000000000008",
@@ -109,7 +109,7 @@
       "sort_order": 8,
       "is_active": true,
       "created_at": "2026-11-22T08:15:49.996Z",
-      "product_count": 3
+      "product_count": 2
     },
     {
       "id": "c1000000-0000-0000-0000-000000000009",
@@ -120,7 +120,7 @@
       "sort_order": 9,
       "is_active": true,
       "created_at": "2026-11-22T08:15:49.996Z",
-      "product_count": 3
+      "product_count": 1
     },
     {
       "id": "c1000000-0000-0000-0000-000000000010",
@@ -131,6 +131,28 @@
       "sort_order": 10,
       "is_active": true,
       "created_at": "2026-11-22T08:15:49.996Z",
+      "product_count": 2
+    },
+    {
+      "id": "c1000000-0000-0000-0000-000000000011",
+      "name": "Tea, Coffee & Breakfast",
+      "slug": "tea-coffee-breakfast",
+      "image_url": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80",
+      "description": "Assam chai, instant & filter coffee, cornflakes, oats and spreads",
+      "sort_order": 11,
+      "is_active": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "product_count": 3
+    },
+    {
+      "id": "c1000000-0000-0000-0000-000000000012",
+      "name": "Instant Food & Noodles",
+      "slug": "instant-food-noodles",
+      "image_url": "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=500&q=80",
+      "description": "2-minute noodles, pasta, ready-to-eat meals, soups and sauces",
+      "sort_order": 12,
+      "is_active": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
       "product_count": 3
     }
   ],
@@ -491,6 +513,657 @@
       "is_featured": true,
       "created_at": "2026-11-22T08:15:49.996Z",
       "updated_at": "2026-11-22T08:15:49.996Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000030",
+      "name": "Nashik Red Onions (Pyaz)",
+      "slug": "nashik-red-onions-pyaz",
+      "sku": "FV-ONI-005",
+      "brand": "FarmFresh",
+      "description": "Firm, pungent Nashik red onions essential for everyday Indian cooking and salads.",
+      "category_id": "c1000000-0000-0000-0000-000000000001",
+      "unit_label": "1 kg",
+      "selling_price_paise": 4200,
+      "mrp_paise": 5500,
+      "stock_quantity": 120,
+      "low_stock_threshold": 20,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000031",
+      "name": "Fresh Pahadi Potatoes (Aloo)",
+      "slug": "fresh-pahadi-potatoes-aloo",
+      "sku": "FV-POT-006",
+      "brand": "FarmFresh",
+      "description": "Clean, medium-sized starchy potatoes ideal for curries, fries, and parathas.",
+      "category_id": "c1000000-0000-0000-0000-000000000001",
+      "unit_label": "1 kg",
+      "selling_price_paise": 3500,
+      "mrp_paise": 4500,
+      "stock_quantity": 140,
+      "low_stock_threshold": 25,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000032",
+      "name": "Fresh Green Coriander Leaves (Dhania)",
+      "slug": "fresh-green-coriander-leaves-dhania",
+      "sku": "FV-COR-007",
+      "brand": "OrganicFarms",
+      "description": "Fragrant farm-picked green coriander bunch for chutneys and fresh garnishing.",
+      "category_id": "c1000000-0000-0000-0000-000000000001",
+      "unit_label": "100 g Bunch",
+      "selling_price_paise": 1500,
+      "mrp_paise": 2000,
+      "stock_quantity": 65,
+      "low_stock_threshold": 15,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1588879460618-9249e7d947d1?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000033",
+      "name": "Mahabaleshwar Fresh Strawberries",
+      "slug": "mahabaleshwar-fresh-strawberries",
+      "sku": "FV-STR-008",
+      "brand": "BerryBest",
+      "description": "Sweet, juicy ruby-red strawberries packed carefully in a ventilated punnet.",
+      "category_id": "c1000000-0000-0000-0000-000000000001",
+      "unit_label": "200 g Pack",
+      "selling_price_paise": 9900,
+      "mrp_paise": 12900,
+      "stock_quantity": 25,
+      "low_stock_threshold": 6,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000034",
+      "name": "Amul Masti Dahi (Fresh Curd)",
+      "slug": "amul-masti-dahi-fresh-curd",
+      "sku": "DB-DAH-005",
+      "brand": "Amul",
+      "description": "Thick, creamy homogenized dahi made from pure pasteurized milk with zero preservatives.",
+      "category_id": "c1000000-0000-0000-0000-000000000002",
+      "unit_label": "400 g Cup",
+      "selling_price_paise": 3500,
+      "mrp_paise": 3800,
+      "stock_quantity": 85,
+      "low_stock_threshold": 15,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000035",
+      "name": "FarmFresh Brown Eggs (Pack of 6)",
+      "slug": "farmfresh-brown-eggs-pack-of-6",
+      "sku": "DB-EGG-006",
+      "brand": "FarmFresh",
+      "description": "Protein-rich, hygienically cleaned farm fresh brown eggs in shock-proof tray.",
+      "category_id": "c1000000-0000-0000-0000-000000000002",
+      "unit_label": "6 pcs Tray",
+      "selling_price_paise": 6800,
+      "mrp_paise": 7800,
+      "stock_quantity": 55,
+      "low_stock_threshold": 10,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000036",
+      "name": "Amul Processed Cheese Slices",
+      "slug": "amul-processed-cheese-slices",
+      "sku": "DB-CHS-007",
+      "brand": "Amul",
+      "description": "Individually wrapped creamy cheddar cheese slices for burgers, toasts, and sandwiches.",
+      "category_id": "c1000000-0000-0000-0000-000000000002",
+      "unit_label": "200 g (10 Slices)",
+      "selling_price_paise": 13800,
+      "mrp_paise": 14500,
+      "stock_quantity": 48,
+      "low_stock_threshold": 10,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000037",
+      "name": "Amul Pure Cow Ghee",
+      "slug": "amul-pure-cow-ghee",
+      "sku": "DB-GHE-008",
+      "brand": "Amul",
+      "description": "Rich, aromatic granular pure cow ghee packed with traditional flavor and vitamins.",
+      "category_id": "c1000000-0000-0000-0000-000000000002",
+      "unit_label": "500 ml Jar",
+      "selling_price_paise": 32500,
+      "mrp_paise": 35000,
+      "stock_quantity": 40,
+      "low_stock_threshold": 8,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000038",
+      "name": "Kurkure Masala Munch Crunchy Puffs",
+      "slug": "kurkure-masala-munch-crunchy-puffs",
+      "sku": "SN-KUR-004",
+      "brand": "Kurkure",
+      "description": "Chatpata spicy corn puffs tossed in authentic Indian masala seasoning.",
+      "category_id": "c1000000-0000-0000-0000-000000000003",
+      "unit_label": "75 g Pack",
+      "selling_price_paise": 2000,
+      "mrp_paise": 2000,
+      "stock_quantity": 110,
+      "low_stock_threshold": 20,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1621447504864-d8686e12698c?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000039",
+      "name": "Sunfeast Dark Fantasy Choco Fills",
+      "slug": "sunfeast-dark-fantasy-choco-fills",
+      "sku": "SN-DFC-005",
+      "brand": "Sunfeast",
+      "description": "Crisp golden baked cookies filled with rich molten Belgian chocolate creme.",
+      "category_id": "c1000000-0000-0000-0000-000000000003",
+      "unit_label": "300 g Family Pack",
+      "selling_price_paise": 12900,
+      "mrp_paise": 16000,
+      "stock_quantity": 65,
+      "low_stock_threshold": 12,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000040",
+      "name": "Farmley Roasted Peri Peri Makhana",
+      "slug": "farmley-roasted-peri-peri-makhana",
+      "sku": "SN-MAK-006",
+      "brand": "Farmley",
+      "description": "Guilt-free roasted fox nuts seasoned with fiery peri peri spices. Low calorie snack.",
+      "category_id": "c1000000-0000-0000-0000-000000000003",
+      "unit_label": "85 g Jar",
+      "selling_price_paise": 14900,
+      "mrp_paise": 19900,
+      "stock_quantity": 36,
+      "low_stock_threshold": 8,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000041",
+      "name": "Red Bull Energy Drink",
+      "slug": "red-bull-energy-drink",
+      "sku": "BEV-RDB-004",
+      "brand": "Red Bull",
+      "description": "Vitalizes body and mind with caffeine, taurine, and B-group vitamins.",
+      "category_id": "c1000000-0000-0000-0000-000000000004",
+      "unit_label": "250 ml Can",
+      "selling_price_paise": 12500,
+      "mrp_paise": 12500,
+      "stock_quantity": 90,
+      "low_stock_threshold": 18,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1527960471264-932f39eb5846?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000042",
+      "name": "Sprite Lemon-Lime Refreshing Drink",
+      "slug": "sprite-lemon-lime-refreshing-drink",
+      "sku": "BEV-SPR-005",
+      "brand": "Sprite",
+      "description": "Crisp, clear lemon-lime soda that cuts through thirst instantly.",
+      "category_id": "c1000000-0000-0000-0000-000000000004",
+      "unit_label": "750 ml Bottle",
+      "selling_price_paise": 4000,
+      "mrp_paise": 4500,
+      "stock_quantity": 100,
+      "low_stock_threshold": 20,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000043",
+      "name": "Nescafe Intense Cafe Cold Coffee Can",
+      "slug": "nescafe-intense-cafe-cold-coffee-can",
+      "sku": "BEV-NES-006",
+      "brand": "Nescafe",
+      "description": "Rich, creamy ready-to-drink chilled cold coffee crafted with roasted Arabica beans.",
+      "category_id": "c1000000-0000-0000-0000-000000000004",
+      "unit_label": "180 ml Can",
+      "selling_price_paise": 4500,
+      "mrp_paise": 5000,
+      "stock_quantity": 75,
+      "low_stock_threshold": 15,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000044",
+      "name": "Fortune Sunlite Refined Sunflower Oil",
+      "slug": "fortune-sunlite-refined-sunflower-oil",
+      "sku": "ST-FOR-004",
+      "brand": "Fortune",
+      "description": "Light, healthy cooking oil fortified with vitamins A and D for everyday frying and cooking.",
+      "category_id": "c1000000-0000-0000-0000-000000000005",
+      "unit_label": "1 L Pouch",
+      "selling_price_paise": 13900,
+      "mrp_paise": 16500,
+      "stock_quantity": 80,
+      "low_stock_threshold": 15,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000045",
+      "name": "Tata Sampann Unpolished Moong Dal",
+      "slug": "tata-sampann-unpolished-moong-dal",
+      "sku": "ST-MOO-005",
+      "brand": "Tata Sampann",
+      "description": "Naturally nutritious yellow split moong dal with zero artificial polish or oil.",
+      "category_id": "c1000000-0000-0000-0000-000000000005",
+      "unit_label": "1 kg Pack",
+      "selling_price_paise": 15800,
+      "mrp_paise": 18500,
+      "stock_quantity": 50,
+      "low_stock_threshold": 10,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1585996662617-40905d67f5eb?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000046",
+      "name": "Madhur Pure & Hygienic Sugar",
+      "slug": "madhur-pure-hygienic-sugar",
+      "sku": "ST-SUG-006",
+      "brand": "Madhur",
+      "description": "Sulphur-free, sparkling white crystal sugar processed untouched by hand.",
+      "category_id": "c1000000-0000-0000-0000-000000000005",
+      "unit_label": "1 kg Pack",
+      "selling_price_paise": 5200,
+      "mrp_paise": 6200,
+      "stock_quantity": 95,
+      "low_stock_threshold": 20,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000047",
+      "name": "Everest Kashmiri Lal Mirch Powder",
+      "slug": "everest-kashmiri-lal-mirch-powder",
+      "sku": "SP-MIR-004",
+      "brand": "Everest",
+      "description": "Vibrant red chilli powder offering rich natural color with mild pleasant heat.",
+      "category_id": "c1000000-0000-0000-0000-000000000006",
+      "unit_label": "100 g Box",
+      "selling_price_paise": 9200,
+      "mrp_paise": 10500,
+      "stock_quantity": 65,
+      "low_stock_threshold": 12,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000048",
+      "name": "Tata Sampann Whole Cumin Seeds (Jeera)",
+      "slug": "tata-sampann-whole-cumin-seeds-jeera",
+      "sku": "SP-JEE-005",
+      "brand": "Tata Sampann",
+      "description": "Aromatic, essential-oil rich unpolished cumin seeds for tadka and biryanis.",
+      "category_id": "c1000000-0000-0000-0000-000000000006",
+      "unit_label": "200 g Pack",
+      "selling_price_paise": 13500,
+      "mrp_paise": 16000,
+      "stock_quantity": 55,
+      "low_stock_threshold": 10,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1599909533730-f9d49c0c53ef?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000049",
+      "name": "Dove Cream Beauty Bathing Bar (Pack of 3)",
+      "slug": "dove-cream-beauty-bathing-bar-pack-of-3",
+      "sku": "PC-DOV-003",
+      "brand": "Dove",
+      "description": "Contains 1/4 moisturizing cream to leave skin softer, smoother, and nourished.",
+      "category_id": "c1000000-0000-0000-0000-000000000007",
+      "unit_label": "3 x 100 g Pack",
+      "selling_price_paise": 18500,
+      "mrp_paise": 21000,
+      "stock_quantity": 60,
+      "low_stock_threshold": 12,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000050",
+      "name": "Nivea Soft Light Moisturizing Cream",
+      "slug": "nivea-soft-light-moisturizing-cream",
+      "sku": "PC-NIV-004",
+      "brand": "Nivea",
+      "description": "Fast-absorbing moisturizing cream enriched with Vitamin E and Jojoba Oil.",
+      "category_id": "c1000000-0000-0000-0000-000000000007",
+      "unit_label": "200 ml Tub",
+      "selling_price_paise": 29900,
+      "mrp_paise": 36500,
+      "stock_quantity": 42,
+      "low_stock_threshold": 8,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000051",
+      "name": "Lizol Disinfectant Surface & Floor Cleaner (Citrus)",
+      "slug": "lizol-disinfectant-surface-floor-cleaner-citrus",
+      "sku": "HH-LIZ-003",
+      "brand": "Lizol",
+      "description": "Kills 99.9% illness-causing germs and leaves a fresh citrus fragrance.",
+      "category_id": "c1000000-0000-0000-0000-000000000008",
+      "unit_label": "1 L Bottle",
+      "selling_price_paise": 19900,
+      "mrp_paise": 22500,
+      "stock_quantity": 55,
+      "low_stock_threshold": 10,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000052",
+      "name": "Harpic Power Plus Toilet Cleaner",
+      "slug": "harpic-power-plus-toilet-cleaner",
+      "sku": "HH-HAR-004",
+      "brand": "Harpic",
+      "description": "10x better yellowish stain removal and kills 99.9% bacteria.",
+      "category_id": "c1000000-0000-0000-0000-000000000008",
+      "unit_label": "1 L Bottle",
+      "selling_price_paise": 18900,
+      "mrp_paise": 21500,
+      "stock_quantity": 65,
+      "low_stock_threshold": 12,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000053",
+      "name": "Cerelac Wheat Apple Baby Cereal (Stage 1)",
+      "slug": "cerelac-wheat-apple-baby-cereal-stage-1",
+      "sku": "BC-CER-003",
+      "brand": "Nestle",
+      "description": "Iron-fortified complementary baby food for infants from 6 months onward.",
+      "category_id": "c1000000-0000-0000-0000-000000000009",
+      "unit_label": "300 g Box",
+      "selling_price_paise": 26500,
+      "mrp_paise": 28500,
+      "stock_quantity": 32,
+      "low_stock_threshold": 6,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000054",
+      "name": "Nestle KitKat Crispy Wafer Fingers (Share Pack)",
+      "slug": "nestle-kitkat-crispy-wafer-fingers-share-pack",
+      "sku": "SW-KIT-004",
+      "brand": "Nestle",
+      "description": "Crunchy wafer fingers covered with smooth milk chocolate. Perfect break snack.",
+      "category_id": "c1000000-0000-0000-0000-000000000010",
+      "unit_label": "150 g Pack",
+      "selling_price_paise": 9900,
+      "mrp_paise": 12000,
+      "stock_quantity": 85,
+      "low_stock_threshold": 15,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000055",
+      "name": "Tata Tea Gold Assam CTC Leaf",
+      "slug": "tata-tea-gold-assam-ctc-leaf",
+      "sku": "TB-TAT-001",
+      "brand": "Tata Tea",
+      "description": "Rich Assam CTC blended with 15% long leaves for irresistible aroma and taste.",
+      "category_id": "c1000000-0000-0000-0000-000000000011",
+      "unit_label": "500 g Pack",
+      "selling_price_paise": 27500,
+      "mrp_paise": 31000,
+      "stock_quantity": 65,
+      "low_stock_threshold": 12,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000056",
+      "name": "Nescafe Classic Instant Coffee Jar",
+      "slug": "nescafe-classic-instant-coffee-jar",
+      "sku": "TB-NES-002",
+      "brand": "Nescafe",
+      "description": "100% pure coffee granules roasted for unmistakable rich aroma and bold flavor.",
+      "category_id": "c1000000-0000-0000-0000-000000000011",
+      "unit_label": "90 g Glass Jar",
+      "selling_price_paise": 29500,
+      "mrp_paise": 34000,
+      "stock_quantity": 45,
+      "low_stock_threshold": 10,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000057",
+      "name": "Kelloggs Corn Flakes Original",
+      "slug": "kelloggs-corn-flakes-original",
+      "sku": "TB-KEL-003",
+      "brand": "Kelloggs",
+      "description": "Crunchy golden toasted corn flakes enriched with Iron and 8 essential B vitamins.",
+      "category_id": "c1000000-0000-0000-0000-000000000011",
+      "unit_label": "475 g Box",
+      "selling_price_paise": 18500,
+      "mrp_paise": 21000,
+      "stock_quantity": 50,
+      "low_stock_threshold": 10,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1521483451569-e33803c0330c?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000058",
+      "name": "Maggi 2-Minute Masala Instant Noodles (Pack of 4)",
+      "slug": "maggi-2-minute-masala-instant-noodles-pack-of-4",
+      "sku": "IF-MAG-001",
+      "brand": "Maggi",
+      "description": "Indias favorite masala noodles with roasted spices and signature tastemaker.",
+      "category_id": "c1000000-0000-0000-0000-000000000012",
+      "unit_label": "280 g (4 Packs)",
+      "selling_price_paise": 5600,
+      "mrp_paise": 6000,
+      "stock_quantity": 150,
+      "low_stock_threshold": 30,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000059",
+      "name": "Kissan Fresh Tomato Ketchup",
+      "slug": "kissan-fresh-tomato-ketchup",
+      "sku": "IF-KIS-002",
+      "brand": "Kissan",
+      "description": "Tangy, thick tomato ketchup made from 100% real juicy farm-picked tomatoes.",
+      "category_id": "c1000000-0000-0000-0000-000000000012",
+      "unit_label": "900 g Bottle",
+      "selling_price_paise": 13200,
+      "mrp_paise": 15500,
+      "stock_quantity": 60,
+      "low_stock_threshold": 12,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
+    },
+    {
+      "id": "d1000000-0000-0000-0000-000000000060",
+      "name": "Saffola Masala Oats (Classic Masala)",
+      "slug": "saffola-masala-oats-classic-masala",
+      "sku": "IF-SAF-003",
+      "brand": "Saffola",
+      "description": "Wholegrain oats cooked in 3 minutes with crunchy vegetables and classic Indian masala.",
+      "category_id": "c1000000-0000-0000-0000-000000000012",
+      "unit_label": "500 g Pack",
+      "selling_price_paise": 17900,
+      "mrp_paise": 21000,
+      "stock_quantity": 45,
+      "low_stock_threshold": 10,
+      "image_urls": [
+        "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=600&q=80"
+      ],
+      "is_active": true,
+      "is_featured": false,
+      "created_at": "2026-12-03T10:34:58.365Z",
+      "updated_at": "2026-12-03T10:34:58.365Z"
     }
   ],
   "orders": [
