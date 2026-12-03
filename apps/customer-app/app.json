@@ -37,6 +37,12 @@
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/e7e6b6d3-d8c3-4490-80eb-b58c17120ce4"
+    },
     "extra": {
       "eas": {
         "projectId": "e7e6b6d3-d8c3-4490-80eb-b58c17120ce4"
