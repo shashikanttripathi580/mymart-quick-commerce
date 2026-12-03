@@ -87,7 +87,11 @@ export const OrderTrackingScreen: React.FC<OrderTrackingScreenProps> = ({
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+      <ScrollView
+        style={{ flex: 1 }}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scroll}
+      >
         {/* Order Status Banner */}
         <View
           style={[
@@ -504,10 +508,6 @@ const styles = StyleSheet.create({
     color: '#15803d',
   },
   bottomBar: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
     backgroundColor: '#ffffff',
     borderTopWidth: 1,
     borderTopColor: '#f1f5f9',

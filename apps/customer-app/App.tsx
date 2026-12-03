@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   StatusBar,
   Platform,
 } from 'react-native';
+import * as Updates from 'expo-updates';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Product, Category, CustomerAddress } from '@mymart/shared';
 import { AuthProvider } from './src/context/AuthContext';
@@ -50,6 +51,29 @@ export function CustomerApp() {
 
   const { getTotalCount } = useCartStore();
   const cartTotalCount = getTotalCount();
+
+  // Immediately fetch & apply new EAS OTA updates on launch so UI fixes show up right away
+  useEffect(() => {
+    let active = true;
+    const syncOtaUpdate = async () => {
+      if (__DEV__ || !Updates.isEnabled) return;
+      try {
+        const result = await Updates.checkForUpdateAsync();
+        if (active && result.isAvailable) {
+          await Updates.fetchUpdateAsync();
+          if (active) {
+            await Updates.reloadAsync();
+          }
+        }
+      } catch {
+        // Ignore offline/update check failures silently
+      }
+    };
+    void syncOtaUpdate();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const navigateToTab = (tab: TabType) => {
     setSearchModalOpen(false);

@@ -92,7 +92,11 @@ export const CartScreen: React.FC<CartScreenProps> = ({
         </TouchableOpacity>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+      <ScrollView
+        style={{ flex: 1 }}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scroll}
+      >
         {/* Revalidation alerts if any */}
         {validationAlerts.length > 0 && (
           <View style={styles.alertBox}>
@@ -260,7 +264,7 @@ const styles = StyleSheet.create({
   },
   scroll: {
     padding: 16,
-    paddingBottom: 100,
+    paddingBottom: 24,
   },
   emptyContainer: {
     flex: 1,
@@ -482,10 +486,6 @@ const styles = StyleSheet.create({
     lineHeight: 14,
   },
   bottomBar: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
     backgroundColor: '#ffffff',
     borderTopWidth: 1,
     borderTopColor: '#f1f5f9',
