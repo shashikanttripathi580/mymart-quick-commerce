@@ -173,7 +173,7 @@ INSERT INTO public.products (
     35000, -- ₹350
     40,
     8,
-    ARRAY['https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/037.jpg'],
     true,
     true
   ),
@@ -226,7 +226,7 @@ INSERT INTO public.products (
     19900, -- ₹199
     36,
     8,
-    ARRAY['https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/040.jpg'],
     true,
     false
   ),
@@ -245,7 +245,7 @@ INSERT INTO public.products (
     12500, -- ₹125
     90,
     18,
-    ARRAY['https://images.unsplash.com/photo-1527960471264-932f39eb5846?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/041.jpg'],
     true,
     true
   ),
@@ -315,7 +315,7 @@ INSERT INTO public.products (
     18500, -- ₹185
     50,
     10,
-    ARRAY['https://images.unsplash.com/photo-1585996662617-40905d67f5eb?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/045.jpg'],
     true,
     false
   ),
@@ -332,7 +332,7 @@ INSERT INTO public.products (
     6200, -- ₹62
     95,
     20,
-    ARRAY['https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/046.jpg'],
     true,
     false
   ),
@@ -351,7 +351,7 @@ INSERT INTO public.products (
     10500, -- ₹105
     65,
     12,
-    ARRAY['https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/047.jpg'],
     true,
     false
   ),
@@ -368,7 +368,7 @@ INSERT INTO public.products (
     16000, -- ₹160
     55,
     10,
-    ARRAY['https://images.unsplash.com/photo-1599909533730-f9d49c0c53ef?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/048.jpg'],
     true,
     false
   ),
@@ -387,7 +387,7 @@ INSERT INTO public.products (
     21000, -- ₹210
     60,
     12,
-    ARRAY['https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/049.jpg'],
     true,
     true
   ),
@@ -423,7 +423,7 @@ INSERT INTO public.products (
     22500, -- ₹225
     55,
     10,
-    ARRAY['https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/051.jpg'],
     true,
     false
   ),
@@ -459,7 +459,7 @@ INSERT INTO public.products (
     28500, -- ₹285
     32,
     6,
-    ARRAY['https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/053.jpg'],
     true,
     false
   ),
@@ -567,7 +567,7 @@ INSERT INTO public.products (
     15500, -- ₹155
     60,
     12,
-    ARRAY['https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/059.jpg'],
     true,
     false
   ),
@@ -584,7 +584,7 @@ INSERT INTO public.products (
     21000, -- ₹210
     45,
     10,
-    ARRAY['https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/060.jpg'],
     true,
     false
   )

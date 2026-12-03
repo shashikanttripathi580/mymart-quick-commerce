@@ -297,7 +297,7 @@
       "stock_quantity": 65,
       "low_stock_threshold": 12,
       "image_urls": [
-        "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/007.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -360,7 +360,7 @@
       "stock_quantity": 120,
       "low_stock_threshold": 20,
       "image_urls": [
-        "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/010.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -444,7 +444,7 @@
       "stock_quantity": 60,
       "low_stock_threshold": 12,
       "image_urls": [
-        "https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/014.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -465,7 +465,7 @@
       "stock_quantity": 35,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://images.unsplash.com/photo-1585994192701-f1a505c817ee?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/015.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -507,7 +507,7 @@
       "stock_quantity": 0,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/017.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -675,7 +675,7 @@
       "stock_quantity": 40,
       "low_stock_threshold": 8,
       "image_urls": [
-        "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/037.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -738,7 +738,7 @@
       "stock_quantity": 36,
       "low_stock_threshold": 8,
       "image_urls": [
-        "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/040.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -759,7 +759,7 @@
       "stock_quantity": 90,
       "low_stock_threshold": 18,
       "image_urls": [
-        "https://images.unsplash.com/photo-1527960471264-932f39eb5846?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/041.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -843,7 +843,7 @@
       "stock_quantity": 50,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://images.unsplash.com/photo-1585996662617-40905d67f5eb?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/045.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -864,7 +864,7 @@
       "stock_quantity": 95,
       "low_stock_threshold": 20,
       "image_urls": [
-        "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/046.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -885,7 +885,7 @@
       "stock_quantity": 65,
       "low_stock_threshold": 12,
       "image_urls": [
-        "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/047.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -906,7 +906,7 @@
       "stock_quantity": 55,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://images.unsplash.com/photo-1599909533730-f9d49c0c53ef?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/048.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -927,7 +927,7 @@
       "stock_quantity": 60,
       "low_stock_threshold": 12,
       "image_urls": [
-        "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/049.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -969,7 +969,7 @@
       "stock_quantity": 55,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/051.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -1011,7 +1011,7 @@
       "stock_quantity": 32,
       "low_stock_threshold": 6,
       "image_urls": [
-        "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/053.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -1137,7 +1137,7 @@
       "stock_quantity": 60,
       "low_stock_threshold": 12,
       "image_urls": [
-        "https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/059.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -1158,7 +1158,7 @@
       "stock_quantity": 45,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=600&q=80"
+        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/060.jpg"
       ],
       "is_active": true,
       "is_featured": false,
