@@ -3,81 +3,89 @@ import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { Category } from '@mymart/shared';
 
 interface CategoryPillProps {
-  category: Category;
+  category?: Category;
+  label?: string;
   isSelected?: boolean;
   onPress: () => void;
 }
 
 export const CategoryPill: React.FC<CategoryPillProps> = ({
   category,
+  label,
   isSelected = false,
   onPress,
 }) => {
+  const displayLabel = label ?? category?.name ?? '';
+
   return (
     <TouchableOpacity
-      activeOpacity={0.8}
+      activeOpacity={0.85}
       onPress={onPress}
-      style={[styles.container, isSelected && styles.selectedContainer]}
+      style={[styles.pill, isSelected ? styles.pillSelected : styles.pillDefault]}
     >
-      <View style={[styles.imageWrapper, isSelected && styles.selectedImageWrapper]}>
-        <Image
-          source={{ uri: category.image_url }}
-          style={styles.image}
-          resizeMode="cover"
-        />
-      </View>
+      {category?.image_url ? (
+        <View style={styles.thumbWrapper}>
+          <Image
+            source={{ uri: category.image_url }}
+            style={styles.thumbImage}
+            resizeMode="cover"
+          />
+        </View>
+      ) : null}
       <Text
-        style={[styles.label, isSelected && styles.selectedLabel]}
-        numberOfLines={2}
+        style={[styles.label, isSelected ? styles.labelSelected : styles.labelDefault]}
+        numberOfLines={1}
       >
-        {category.name}
+        {displayLabel}
       </Text>
     </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  pill: {
+    flexDirection: 'row',
     alignItems: 'center',
-    width: 72,
-    marginRight: 10,
-    marginBottom: 8,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    marginRight: 8,
+    gap: 6,
   },
-  selectedContainer: {
-    transform: [{ scale: 1.05 }],
-  },
-  imageWrapper: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#f1f5f9',
-    overflow: 'hidden',
-    borderWidth: 2,
+  pillDefault: {
+    backgroundColor: '#ffffff',
+    borderWidth: 1,
     borderColor: '#e2e8f0',
-    marginBottom: 6,
-    shadowColor: '#000',
+  },
+  pillSelected: {
+    backgroundColor: '#059669',
+    borderWidth: 1,
+    borderColor: '#059669',
+    shadowColor: '#059669',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
+    shadowOpacity: 0.2,
     shadowRadius: 4,
-    elevation: 1,
+    elevation: 2,
   },
-  selectedImageWrapper: {
-    borderColor: '#16a34a',
-    borderWidth: 2.5,
+  thumbWrapper: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    overflow: 'hidden',
+    backgroundColor: '#f1f5f9',
   },
-  image: {
+  thumbImage: {
     width: '100%',
     height: '100%',
   },
   label: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
-    color: '#334155',
-    textAlign: 'center',
-    lineHeight: 13,
   },
-  selectedLabel: {
-    color: '#16a34a',
-    fontWeight: '900',
+  labelDefault: {
+    color: '#334155',
+  },
+  labelSelected: {
+    color: '#ffffff',
   },
 });

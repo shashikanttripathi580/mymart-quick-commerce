@@ -61,9 +61,14 @@ export function CustomerApp() {
     setTrackingOrderId(orderId);
   };
 
+  const isHomeTab = activeTab === 'home';
+
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
+    <SafeAreaView style={[styles.safeArea, isHomeTab && styles.safeAreaDarkHeader]}>
+      <StatusBar
+        barStyle={isHomeTab ? 'light-content' : 'dark-content'}
+        backgroundColor={isHomeTab ? '#362520' : '#ffffff'}
+      />
       <View style={styles.container}>
         {/* Main Tab Screen Content */}
         <View style={styles.content}>
@@ -269,6 +274,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#ffffff',
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
+  },
+  safeAreaDarkHeader: {
+    backgroundColor: '#362520',
   },
   container: {
     flex: 1,

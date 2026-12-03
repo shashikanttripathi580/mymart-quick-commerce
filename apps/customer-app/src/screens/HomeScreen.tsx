@@ -1,16 +1,15 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   View,
   Text,
   ScrollView,
-  TextInput,
   TouchableOpacity,
   StyleSheet,
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
-import { Product, Category, Promotion, formatPaiseToRupees } from '@mymart/shared';
+import { Product, Category, formatPaiseToRupees } from '@mymart/shared';
 import {
   getActiveCategories,
   getActiveProducts,
@@ -36,13 +35,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onSelectProduct,
   onOpenSearch,
   onOpenCart,
-  onSelectCategory,
   onOpenAddressSelector,
   selectedAddressText,
 }) => {
   const { getTotalCount, getSubtotalPaise } = useCartStore();
   const totalCount = getTotalCount();
   const subtotal = getSubtotalPaise();
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
 
   const { data: storeSettings, refetch: refetchSettings } = useQuery({
     queryKey: ['store-settings'],
@@ -71,47 +70,58 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     setRefreshing(false);
   };
 
-  const featuredProducts = (products || []).filter((p) => p.is_featured);
-  const bestSellers = (products || []).slice(0, 6);
+  const displayedProducts = useMemo(() => {
+    const all = products || [];
+    if (!selectedCategoryId) {
+      return all;
+    }
+    return all.filter((p) => p.category_id === selectedCategoryId);
+  }, [products, selectedCategoryId]);
+
+  const activeCategoryName = useMemo(() => {
+    if (!selectedCategoryId) return null;
+    return categories?.find((c) => c.id === selectedCategoryId)?.name || 'Category';
+  }, [categories, selectedCategoryId]);
 
   return (
     <View style={styles.container}>
-      {/* Top Brand + Header Bar */}
-      <View style={styles.brandBanner}>
-        <MegaMartLogo />
-        <View style={styles.deliveryBadge}>
-          <Text style={styles.deliveryBadgeText}>⚡ 10-15 MINS</Text>
+      {/* Unified Espresso Storefront Header matching Mega Mart web preview */}
+      <View style={styles.topHeader}>
+        {/* Top Row: Mega Mart Logo Badge + Amber 10 MINS Pill */}
+        <View style={styles.brandRow}>
+          <MegaMartLogo variant="dark" />
+          <View style={styles.etaPill}>
+            <Text style={styles.etaPillText}>10 MINS</Text>
+          </View>
         </View>
-      </View>
-      <View style={styles.header}>
+
+        {/* Address Selector Row inside dark header */}
         <TouchableOpacity
           onPress={onOpenAddressSelector}
           activeOpacity={0.8}
-          style={styles.addressWrapper}
+          style={styles.addressRow}
         >
-          <View style={styles.addressRow}>
-            <Text style={styles.addressText} numberOfLines={1}>
-              {selectedAddressText || 'Delivering to Bengaluru - 560038'}
-            </Text>
-            <Text style={styles.addressArrow}>▼</Text>
-          </View>
+          <Text style={styles.addressPin}>📍</Text>
+          <Text style={styles.addressText} numberOfLines={1}>
+            {selectedAddressText || 'Indiranagar, Bengaluru - 560038'}
+          </Text>
+          <Text style={styles.addressChevron}>›</Text>
         </TouchableOpacity>
-      </View>
 
-      {/* Search Input Bar (Tapping opens search screen) */}
-      <View style={styles.searchContainer}>
+        {/* Crisp White Search Input inside dark header */}
         <TouchableOpacity
-          activeOpacity={0.9}
+          activeOpacity={0.92}
           onPress={onOpenSearch}
           style={styles.searchBar}
         >
           <Text style={styles.searchIcon}>🔍</Text>
           <Text style={styles.searchPlaceholder}>
-            Search &quot;fresh milk&quot;, &quot;apples&quot;, &quot;chips&quot;...
+            Search for &apos;milk&apos;, &apos;chips&apos;, &apos;apples&apos;...
           </Text>
         </TouchableOpacity>
       </View>
 
+      {/* Main Scrollable Storefront Body */}
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
@@ -127,75 +137,66 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </View>
         )}
 
-        {/* Promotional Banner Carousel */}
-        {promotions && promotions.length > 0 && (
-          <BannerCarousel promotions={promotions} />
-        )}
+        {/* Vibrant Hero Promo Banner */}
+        <BannerCarousel promotions={promotions || []} />
 
-        {/* Categories Section */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Explore Categories</Text>
-        </View>
-        {loadingCategories ? (
-          <ActivityIndicator color="#16a34a" style={{ marginVertical: 12 }} />
-        ) : (
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.categoriesScroll}
-          >
-            {categories?.map((cat) => (
-              <CategoryPill
-                key={cat.id}
-                category={cat}
-                onPress={() => onSelectCategory(cat)}
-              />
-            ))}
-          </ScrollView>
-        )}
+        {/* Explore Categories Horizontal Pill Chips */}
+        <View style={styles.sectionBlock}>
+          <View style={styles.sectionHeaderRow}>
+            <Text style={styles.sectionCapsTitle}>EXPLORE CATEGORIES</Text>
+            {selectedCategoryId && (
+              <TouchableOpacity onPress={() => setSelectedCategoryId(null)}>
+                <Text style={styles.clearFilterText}>Clear Filter</Text>
+              </TouchableOpacity>
+            )}
+          </View>
 
-        {/* Curated Featured Products */}
-        {featuredProducts.length > 0 && (
-          <View style={styles.section}>
-            <View style={styles.sectionHeader}>
-              <View>
-                <Text style={styles.sectionTitle}>Spotlight & Featured</Text>
-                <Text style={styles.sectionSubtitle}>Handpicked fresh groceries</Text>
-              </View>
-            </View>
-
+          {loadingCategories ? (
+            <ActivityIndicator color="#059669" style={{ marginVertical: 10 }} />
+          ) : (
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.productsHorizontalScroll}
+              contentContainerStyle={styles.categoriesScroll}
             >
-              {featuredProducts.map((prod) => (
-                <View key={prod.id} style={{ marginRight: 12 }}>
-                  <ProductCard
-                    product={prod}
-                    onPress={() => onSelectProduct(prod)}
-                    width={150}
-                  />
-                </View>
+              <CategoryPill
+                label="All Items"
+                isSelected={selectedCategoryId === null}
+                onPress={() => setSelectedCategoryId(null)}
+              />
+              {categories?.map((cat) => (
+                <CategoryPill
+                  key={cat.id}
+                  category={cat}
+                  isSelected={selectedCategoryId === cat.id}
+                  onPress={() =>
+                    setSelectedCategoryId((prev) => (prev === cat.id ? null : cat.id))
+                  }
+                />
               ))}
             </ScrollView>
-          </View>
-        )}
+          )}
+        </View>
 
-        {/* Best Sellers Grid */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <View>
-              <Text style={styles.sectionTitle}>Popular & Best Sellers</Text>
-              <Text style={styles.sectionSubtitle}>Most ordered in your area</Text>
-            </View>
+        {/* Featured Groceries 2-Column Grid */}
+        <View style={styles.sectionBlock}>
+          <View style={styles.sectionHeaderRow}>
+            <Text style={styles.sectionCapsTitle}>
+              {activeCategoryName
+                ? `${activeCategoryName.toUpperCase()} (${displayedProducts.length})`
+                : `FEATURED GROCERIES (${displayedProducts.length})`}
+            </Text>
           </View>
 
           {loadingProducts ? (
-            <ActivityIndicator color="#16a34a" style={{ marginVertical: 20 }} />
+            <ActivityIndicator color="#059669" style={{ marginVertical: 24 }} />
+          ) : displayedProducts.length === 0 ? (
+            <View style={styles.emptyBox}>
+              <Text style={styles.emptyText}>No products found in this category.</Text>
+            </View>
           ) : (
             <View style={styles.productGrid}>
-              {bestSellers.map((prod) => (
+              {displayedProducts.map((prod) => (
                 <View key={prod.id} style={styles.gridItem}>
                   <ProductCard
                     product={prod}
@@ -238,71 +239,67 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#f8fafc',
   },
-  brandBanner: {
+  topHeader: {
+    backgroundColor: '#362520',
+    paddingHorizontal: 14,
+    paddingTop: 10,
+    paddingBottom: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(16, 185, 129, 0.25)',
+  },
+  brandRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingTop: 10,
-    paddingBottom: 8,
-    backgroundColor: '#362520',
+    gap: 8,
   },
-  header: {
-    paddingHorizontal: 16,
-    paddingTop: 10,
-    paddingBottom: 6,
-    backgroundColor: '#ffffff',
-  },
-  addressWrapper: {
-    alignSelf: 'flex-start',
-  },
-  deliveryBadge: {
-    backgroundColor: '#f0fdf4',
+  etaPill: {
+    backgroundColor: '#FACC15',
     paddingHorizontal: 8,
     paddingVertical: 3,
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: '#bbf7d0',
-    alignSelf: 'flex-start',
-    marginBottom: 2,
+    borderRadius: 999,
   },
-  deliveryBadgeText: {
-    color: '#15803d',
+  etaPillText: {
+    color: '#0f172a',
     fontSize: 10,
     fontWeight: '900',
-    letterSpacing: 0.5,
+    letterSpacing: 0.4,
   },
   addressRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    marginTop: 8,
+    marginBottom: 10,
+    gap: 5,
+  },
+  addressPin: {
+    fontSize: 12,
   },
   addressText: {
-    fontSize: 14,
-    fontWeight: '800',
-    color: '#0f172a',
-    maxWidth: 260,
+    color: '#E2E8F0',
+    fontSize: 12,
+    fontWeight: '600',
+    maxWidth: '82%',
   },
-  addressArrow: {
-    fontSize: 10,
-    color: '#64748b',
-  },
-  searchContainer: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    backgroundColor: '#ffffff',
+  addressChevron: {
+    color: '#CBD5E1',
+    fontSize: 15,
+    fontWeight: '700',
+    marginLeft: 2,
   },
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f8fafc',
-    borderWidth: 1,
-    borderColor: '#e2e8f0',
-    borderRadius: 14,
-    paddingHorizontal: 14,
+    backgroundColor: '#ffffff',
+    borderRadius: 12,
+    paddingHorizontal: 12,
     paddingVertical: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08,
+    shadowRadius: 3,
+    elevation: 2,
   },
   searchIcon: {
     fontSize: 14,
@@ -310,20 +307,20 @@ const styles = StyleSheet.create({
   },
   searchPlaceholder: {
     color: '#94a3b8',
-    fontSize: 13,
+    fontSize: 12.5,
     fontWeight: '500',
   },
   scrollContent: {
-    paddingBottom: 90,
+    paddingBottom: 95,
   },
   storeClosedBanner: {
     backgroundColor: '#fff1f2',
     borderWidth: 1,
     borderColor: '#fecdd3',
-    borderRadius: 16,
+    borderRadius: 14,
     padding: 12,
-    marginHorizontal: 16,
-    marginVertical: 8,
+    marginHorizontal: 14,
+    marginTop: 12,
   },
   storeClosedTitle: {
     color: '#e11d48',
@@ -335,42 +332,48 @@ const styles = StyleSheet.create({
     fontSize: 11,
     marginTop: 2,
   },
-  section: {
-    marginTop: 18,
+  sectionBlock: {
+    marginTop: 14,
   },
-  sectionHeader: {
-    paddingHorizontal: 16,
-    marginBottom: 10,
+  sectionHeaderRow: {
+    paddingHorizontal: 14,
+    marginBottom: 8,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: '900',
-    color: '#0f172a',
-    letterSpacing: -0.3,
-  },
-  sectionSubtitle: {
-    fontSize: 11,
+  sectionCapsTitle: {
+    fontSize: 12,
+    fontWeight: '800',
     color: '#64748b',
-    marginTop: 1,
+    letterSpacing: 0.8,
+  },
+  clearFilterText: {
+    fontSize: 11.5,
+    fontWeight: '700',
+    color: '#059669',
   },
   categoriesScroll: {
-    paddingHorizontal: 16,
-    paddingVertical: 4,
-  },
-  productsHorizontalScroll: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 2,
   },
   productGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
   },
   gridItem: {
     width: '50%',
     paddingHorizontal: 4,
+  },
+  emptyBox: {
+    paddingVertical: 32,
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 12.5,
+    color: '#64748b',
+    fontWeight: '600',
   },
   floatingCartContainer: {
     position: 'absolute',
@@ -379,14 +382,14 @@ const styles = StyleSheet.create({
     right: 16,
   },
   floatingCartBar: {
-    backgroundColor: '#16a34a',
+    backgroundColor: '#059669',
     borderRadius: 16,
     paddingHorizontal: 18,
     paddingVertical: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    shadowColor: '#16a34a',
+    shadowColor: '#059669',
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.35,
     shadowRadius: 10,

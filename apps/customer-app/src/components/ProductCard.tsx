@@ -43,11 +43,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <Text style={styles.discountText}>{discount}% OFF</Text>
           </View>
         )}
-
-        {/* Delivery Time Pill */}
-        <View style={styles.deliveryBadge}>
-          <Text style={styles.deliveryText}>⚡ 10 MINS</Text>
-        </View>
       </View>
 
       {/* Content */}
@@ -142,28 +137,14 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 8,
     left: 8,
-    backgroundColor: '#16a34a',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
+    backgroundColor: '#059669',
+    paddingHorizontal: 7,
+    paddingVertical: 3,
     borderRadius: 6,
   },
   discountText: {
     color: '#ffffff',
     fontSize: 10,
-    fontWeight: '800',
-  },
-  deliveryBadge: {
-    position: 'absolute',
-    bottom: 6,
-    left: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.9)',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
-  },
-  deliveryText: {
-    color: '#0f172a',
-    fontSize: 9,
     fontWeight: '800',
   },
   content: {
