@@ -17,7 +17,8 @@
     "build:admin": "npm --prefix apps/admin-dashboard run build",
     "build:shared": "npm --prefix packages/shared run build",
     "dev:admin": "npm --prefix apps/admin-dashboard run dev",
-    "dev:mobile": "npm run start --workspace=apps/customer-app",
+    "dev:mobile": "npm --prefix apps/customer-app run start",
+    "dev:mobile:tunnel": "npm --prefix apps/customer-app run start:tunnel",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "keywords": [

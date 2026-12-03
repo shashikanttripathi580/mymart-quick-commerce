@@ -75,7 +75,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         id: 'cust-demo-1',
         email,
         user_metadata: { full_name: 'Rahul Sharma' },
-      } as User;
+      } as unknown as User;
       setUser(mockUser);
       setProfile({
         id: 'cust-demo-1',
@@ -112,7 +112,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         id: `cust-${Date.now()}`,
         email,
         user_metadata: { full_name: fullName, phone },
-      } as User;
+      } as unknown as User;
       setUser(mockUser);
       setProfile({
         id: mockUser.id,
