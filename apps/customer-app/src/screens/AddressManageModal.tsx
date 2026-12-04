@@ -22,15 +22,31 @@ import { getCustomerAddresses, addCustomerAddress, deleteCustomerAddress, getSto
 interface AddressManageModalProps {
   onClose: () => void;
   onSelectAddress?: (address: CustomerAddress) => void;
+  backHandlerRef?: React.MutableRefObject<(() => boolean) | null>;
 }
 
 export const AddressManageModal: React.FC<AddressManageModalProps> = ({
   onClose,
   onSelectAddress,
+  backHandlerRef,
 }) => {
   const queryClient = useQueryClient();
 
   const [isAddingNew, setIsAddingNew] = useState(false);
+
+  React.useEffect(() => {
+    if (!backHandlerRef) return;
+    backHandlerRef.current = () => {
+      if (isAddingNew) {
+        setIsAddingNew(false);
+        return true;
+      }
+      return false;
+    };
+    return () => {
+      backHandlerRef.current = null;
+    };
+  }, [backHandlerRef, isAddingNew]);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [houseNumber, setHouseNumber] = useState('');

@@ -29,6 +29,8 @@ interface HomeScreenProps {
   onSelectCategory: (category: Category) => void;
   onOpenAddressSelector: () => void;
   selectedAddressText: string;
+  selectedCategoryId?: string | null;
+  onChangeSelectedCategoryId?: (categoryId: string | null) => void;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -37,11 +39,25 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenCart,
   onOpenAddressSelector,
   selectedAddressText,
+  selectedCategoryId: controlledCategoryId,
+  onChangeSelectedCategoryId,
 }) => {
   const { getTotalCount, getSubtotalPaise } = useCartStore();
   const totalCount = getTotalCount();
   const subtotal = getSubtotalPaise();
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const [internalCategoryId, setInternalCategoryId] = useState<string | null>(null);
+  const selectedCategoryId =
+    controlledCategoryId !== undefined ? controlledCategoryId : internalCategoryId;
+  const setSelectedCategoryId = (
+    next: string | null | ((prev: string | null) => string | null)
+  ) => {
+    const resolved = typeof next === 'function' ? next(selectedCategoryId) : next;
+    if (onChangeSelectedCategoryId) {
+      onChangeSelectedCategoryId(resolved);
+    } else {
+      setInternalCategoryId(resolved);
+    }
+  };
 
   const { data: storeSettings, refetch: refetchSettings } = useQuery({
     queryKey: ['store-settings'],

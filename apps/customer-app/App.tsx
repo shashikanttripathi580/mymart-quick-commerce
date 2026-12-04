@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,8 @@ import {
   SafeAreaView,
   StatusBar,
   Platform,
+  BackHandler,
+  ToastAndroid,
 } from 'react-native';
 import * as Updates from 'expo-updates';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -48,6 +50,12 @@ export function CustomerApp() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [selectedCategoryFromHome, setSelectedCategoryFromHome] = useState<Category | null>(null);
   const [selectedAddress, setSelectedAddress] = useState<CustomerAddress | null>(null);
+  const [homeCategoryId, setHomeCategoryId] = useState<string | null>(null);
+
+  const tabHistoryRef = useRef<TabType[]>(['home']);
+  const lastBackPressRef = useRef<number>(0);
+  const addressModalBackRef = useRef<(() => boolean) | null>(null);
+  const backActionRef = useRef<() => boolean>(() => false);
 
   const { getTotalCount } = useCartStore();
   const cartTotalCount = getTotalCount();
@@ -79,8 +87,95 @@ export function CustomerApp() {
     setSearchModalOpen(false);
     setCheckoutScreenOpen(false);
     setTrackingOrderId(null);
-    setActiveTab(tab);
+
+    if (tab === 'home') {
+      if (activeTab === 'home') {
+        setHomeCategoryId(null);
+      }
+      tabHistoryRef.current = ['home'];
+      setActiveTab('home');
+      return;
+    }
+
+    if (tab !== activeTab) {
+      const stack = tabHistoryRef.current;
+      if (stack[stack.length - 1] !== tab) {
+        tabHistoryRef.current = [...stack.slice(-29), tab];
+      }
+      setActiveTab(tab);
+    }
   };
+
+  backActionRef.current = () => {
+    if (authModalOpen) {
+      setAuthModalOpen(false);
+      return true;
+    }
+
+    if (addressModalOpen) {
+      if (addressModalBackRef.current?.()) {
+        return true;
+      }
+      setAddressModalOpen(false);
+      return true;
+    }
+
+    if (selectedProduct) {
+      setSelectedProduct(null);
+      return true;
+    }
+
+    if (searchModalOpen) {
+      setSearchModalOpen(false);
+      return true;
+    }
+
+    if (checkoutScreenOpen) {
+      setCheckoutScreenOpen(false);
+      return true;
+    }
+
+    if (trackingOrderId) {
+      setTrackingOrderId(null);
+      return true;
+    }
+
+    if (tabHistoryRef.current.length > 1) {
+      tabHistoryRef.current = tabHistoryRef.current.slice(0, -1);
+      const prevTab = tabHistoryRef.current[tabHistoryRef.current.length - 1] || 'home';
+      setActiveTab(prevTab);
+      return true;
+    }
+
+    if (activeTab !== 'home') {
+      tabHistoryRef.current = ['home'];
+      setActiveTab('home');
+      return true;
+    }
+
+    if (homeCategoryId !== null) {
+      setHomeCategoryId(null);
+      return true;
+    }
+
+    const now = Date.now();
+    if (now - lastBackPressRef.current < 2000) {
+      return false;
+    }
+
+    lastBackPressRef.current = now;
+    if (Platform.OS === 'android') {
+      ToastAndroid.show('Press back again to exit', ToastAndroid.SHORT);
+    }
+    return true;
+  };
+
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () =>
+      backActionRef.current()
+    );
+    return () => subscription.remove();
+  }, []);
 
   const handleSelectCategory = (cat: Category) => {
     setSelectedCategoryFromHome(cat);
@@ -88,7 +183,9 @@ export function CustomerApp() {
   };
 
   const handleOrderPlaced = (orderId: string, _orderNumber: string) => {
+    setSearchModalOpen(false);
     setCheckoutScreenOpen(false);
+    tabHistoryRef.current = ['home', 'orders'];
     setActiveTab('orders');
     setTrackingOrderId(orderId);
   };
@@ -110,7 +207,6 @@ export function CustomerApp() {
             <SearchScreen
               onClose={() => setSearchModalOpen(false)}
               onSelectProduct={(p) => {
-                setSearchModalOpen(false);
                 setSelectedProduct(p);
               }}
             />
@@ -143,6 +239,8 @@ export function CustomerApp() {
                       ? `${selectedAddress.area}, ${selectedAddress.city} - ${selectedAddress.pincode}`
                       : 'Indiranagar, Bengaluru - 560038'
                   }
+                  selectedCategoryId={homeCategoryId}
+                  onChangeSelectedCategoryId={setHomeCategoryId}
                 />
               )}
 
@@ -276,6 +374,7 @@ export function CustomerApp() {
               setSelectedAddress(addr);
               setAddressModalOpen(false);
             }}
+            backHandlerRef={addressModalBackRef}
           />
         )}
 
