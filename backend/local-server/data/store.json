@@ -171,7 +171,7 @@
       "stock_quantity": 45,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/001.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -192,7 +192,7 @@
       "stock_quantity": 80,
       "low_stock_threshold": 15,
       "image_urls": [
-        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/002.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -213,7 +213,7 @@
       "stock_quantity": 6,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/003.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -234,7 +234,7 @@
       "stock_quantity": 110,
       "low_stock_threshold": 20,
       "image_urls": [
-        "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/004.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -255,7 +255,7 @@
       "stock_quantity": 95,
       "low_stock_threshold": 15,
       "image_urls": [
-        "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/005.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -276,7 +276,7 @@
       "stock_quantity": 140,
       "low_stock_threshold": 25,
       "image_urls": [
-        "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/006.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -297,7 +297,7 @@
       "stock_quantity": 65,
       "low_stock_threshold": 12,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/007.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/007.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -318,7 +318,7 @@
       "stock_quantity": 4,
       "low_stock_threshold": 8,
       "image_urls": [
-        "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/008.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -339,7 +339,7 @@
       "stock_quantity": 32,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/009.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -360,7 +360,7 @@
       "stock_quantity": 120,
       "low_stock_threshold": 20,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/010.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/010.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -381,7 +381,7 @@
       "stock_quantity": 75,
       "low_stock_threshold": 15,
       "image_urls": [
-        "https://images.unsplash.com/photo-1621996346565-e3d5d6281144?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/011.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -402,7 +402,7 @@
       "stock_quantity": 90,
       "low_stock_threshold": 15,
       "image_urls": [
-        "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/012.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -423,7 +423,7 @@
       "stock_quantity": 40,
       "low_stock_threshold": 8,
       "image_urls": [
-        "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/013.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -444,7 +444,7 @@
       "stock_quantity": 60,
       "low_stock_threshold": 12,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/014.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/014.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -465,7 +465,7 @@
       "stock_quantity": 35,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/015.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/015.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -486,7 +486,7 @@
       "stock_quantity": 50,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/016.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -507,7 +507,7 @@
       "stock_quantity": 0,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/017.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/017.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -675,7 +675,7 @@
       "stock_quantity": 40,
       "low_stock_threshold": 8,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/037.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/037.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -738,7 +738,7 @@
       "stock_quantity": 36,
       "low_stock_threshold": 8,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/040.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/040.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -759,7 +759,7 @@
       "stock_quantity": 90,
       "low_stock_threshold": 18,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/041.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/041.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -843,7 +843,7 @@
       "stock_quantity": 50,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/045.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/045.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -864,7 +864,7 @@
       "stock_quantity": 95,
       "low_stock_threshold": 20,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/046.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/046.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -885,7 +885,7 @@
       "stock_quantity": 65,
       "low_stock_threshold": 12,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/047.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/047.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -906,7 +906,7 @@
       "stock_quantity": 55,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/048.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/048.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -927,7 +927,7 @@
       "stock_quantity": 60,
       "low_stock_threshold": 12,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/049.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/049.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -969,7 +969,7 @@
       "stock_quantity": 55,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/051.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/051.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -1011,7 +1011,7 @@
       "stock_quantity": 32,
       "low_stock_threshold": 6,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/053.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/053.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -1074,7 +1074,7 @@
       "stock_quantity": 45,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/056.jpg"
       ],
       "is_active": true,
       "is_featured": true,
@@ -1137,7 +1137,7 @@
       "stock_quantity": 60,
       "low_stock_threshold": 12,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/059.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/059.jpg"
       ],
       "is_active": true,
       "is_featured": false,
@@ -1158,7 +1158,7 @@
       "stock_quantity": 45,
       "low_stock_threshold": 10,
       "image_urls": [
-        "https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/060.jpg"
+        "https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/060.jpg"
       ],
       "is_active": true,
       "is_featured": false,

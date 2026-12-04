@@ -74,7 +74,7 @@ INSERT INTO public.products (
     18900, -- ₹189
     45,
     10,
-    ARRAY['https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/001.jpg'],
     true,
     true
   ),
@@ -91,7 +91,7 @@ INSERT INTO public.products (
     7000, -- ₹70
     80,
     15,
-    ARRAY['https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/002.jpg'],
     true,
     true
   ),
@@ -108,7 +108,7 @@ INSERT INTO public.products (
     5000, -- ₹50
     60,
     10,
-    ARRAY['https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/003.jpg'],
     true,
     false
   ),
@@ -125,7 +125,7 @@ INSERT INTO public.products (
     3500, -- ₹35
     35,
     8,
-    ARRAY['https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/004.jpg'],
     true,
     false
   ),
@@ -144,7 +144,7 @@ INSERT INTO public.products (
     28500, -- ₹285
     50,
     10,
-    ARRAY['https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/005.jpg'],
     true,
     true
   ),
@@ -161,7 +161,7 @@ INSERT INTO public.products (
     6600, -- ₹66
     100,
     20,
-    ARRAY['https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/006.jpg'],
     true,
     true
   ),
@@ -178,7 +178,7 @@ INSERT INTO public.products (
     9500, -- ₹95
     40,
     8,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/007.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/007.jpg'],
     true,
     false
   ),
@@ -195,7 +195,7 @@ INSERT INTO public.products (
     5500, -- ₹55
     30,
     5,
-    ARRAY['https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/008.jpg'],
     true,
     false
   ),
@@ -214,7 +214,7 @@ INSERT INTO public.products (
     4000, -- ₹40
     75,
     15,
-    ARRAY['https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/009.jpg'],
     true,
     true
   ),
@@ -231,7 +231,7 @@ INSERT INTO public.products (
     6000, -- ₹60
     50,
     10,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/010.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/010.jpg'],
     true,
     true
   ),
@@ -248,7 +248,7 @@ INSERT INTO public.products (
     10500, -- ₹105
     40,
     8,
-    ARRAY['https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/011.jpg'],
     true,
     false
   ),
@@ -267,7 +267,7 @@ INSERT INTO public.products (
     4000, -- ₹40
     120,
     25,
-    ARRAY['https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/012.jpg'],
     true,
     true
   ),
@@ -284,7 +284,7 @@ INSERT INTO public.products (
     13000, -- ₹130
     45,
     10,
-    ARRAY['https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/013.jpg'],
     true,
     false
   ),
@@ -301,7 +301,7 @@ INSERT INTO public.products (
     6500, -- ₹65
     60,
     12,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/014.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/014.jpg'],
     true,
     true
   ),
@@ -320,7 +320,7 @@ INSERT INTO public.products (
     27000, -- ₹270
     40,
     8,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/015.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/015.jpg'],
     true,
     true
   ),
@@ -337,7 +337,7 @@ INSERT INTO public.products (
     52500, -- ₹525
     25,
     5,
-    ARRAY['https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/016.jpg'],
     true,
     true
   ),
@@ -354,7 +354,7 @@ INSERT INTO public.products (
     19500, -- ₹195
     50,
     10,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/017.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/017.jpg'],
     true,
     false
   ),
@@ -373,7 +373,7 @@ INSERT INTO public.products (
     7200, -- ₹72
     55,
     10,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/018.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/018.jpg'],
     true,
     false
   ),
@@ -390,7 +390,7 @@ INSERT INTO public.products (
     9800, -- ₹98
     45,
     10,
-    ARRAY['https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/019.jpg'],
     true,
     true
   ),
@@ -407,7 +407,7 @@ INSERT INTO public.products (
     3000, -- ₹30
     150,
     30,
-    ARRAY['https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=600&q=80'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/020.jpg'],
     true,
     false
   ),
@@ -426,7 +426,7 @@ INSERT INTO public.products (
     13900, -- ₹139
     65,
     15,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/021.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/021.jpg'],
     true,
     true
   ),
@@ -443,7 +443,7 @@ INSERT INTO public.products (
     23000, -- ₹230
     40,
     10,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/022.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/022.jpg'],
     true,
     false
   ),
@@ -462,7 +462,7 @@ INSERT INTO public.products (
     19000, -- ₹190
     50,
     10,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/023.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/023.jpg'],
     true,
     true
   ),
@@ -498,7 +498,7 @@ INSERT INTO public.products (
     99900, -- ₹999
     25,
     5,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/025.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/025.jpg'],
     true,
     true
   ),
@@ -515,7 +515,7 @@ INSERT INTO public.products (
     22500, -- ₹225
     40,
     10,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/026.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/026.jpg'],
     true,
     false
   ),
@@ -551,7 +551,7 @@ INSERT INTO public.products (
     57500, -- ₹575
     20,
     5,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/028.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/028.jpg'],
     true,
     true
   ),
@@ -568,7 +568,7 @@ INSERT INTO public.products (
     27500, -- ₹275
     35,
     8,
-    ARRAY['https://cdn.jsdelivr.net/gh/shashikanttripathi580/mymart-quick-commerce@5d023ca/apps/admin-dashboard/public/products/029.jpg'],
+    ARRAY['https://mqcyqziprzfxkszhhncy.supabase.co/storage/v1/object/public/product-images/products/029.jpg'],
     true,
     false
   )
