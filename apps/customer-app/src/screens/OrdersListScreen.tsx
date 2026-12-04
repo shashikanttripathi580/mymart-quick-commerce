@@ -18,6 +18,7 @@ import { getCustomerOrders } from '../lib/api';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useCustomerAuth } from '../context/AuthContext';
 import { useCartStore } from '../store/cartStore';
+import { DarkTabHeader } from '../components/DarkTabHeader';
 
 interface OrdersListScreenProps {
   onTrackOrder: (orderId: string) => void;
@@ -117,10 +118,8 @@ export const OrdersListScreen: React.FC<OrdersListScreenProps> = ({
 
   return (
     <View style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>My Orders</Text>
-      </View>
+      {/* Espresso Brand Header */}
+      <DarkTabHeader title="My Orders" />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -248,19 +247,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
-  },
-  header: {
-    paddingHorizontal: 16,
-    paddingTop: 14,
-    paddingBottom: 10,
-    backgroundColor: '#ffffff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: '#0f172a',
   },
   scroll: {
     padding: 16,

@@ -19,7 +19,7 @@ import {
 import { ProductCard } from '../components/ProductCard';
 import { CategoryPill } from '../components/CategoryPill';
 import { BannerCarousel } from '../components/BannerCarousel';
-import { MegaMartLogo } from '../components/MegaMartLogo';
+import { DarkTabHeader } from '../components/DarkTabHeader';
 import { useCartStore } from '../store/cartStore';
 
 interface HomeScreenProps {
@@ -102,15 +102,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   return (
     <View style={styles.container}>
       {/* Unified Espresso Storefront Header matching Mega Mart web preview */}
-      <View style={styles.topHeader}>
-        {/* Top Row: Mega Mart Logo Badge + Amber 10 MINS Pill */}
-        <View style={styles.brandRow}>
-          <MegaMartLogo variant="dark" />
-          <View style={styles.etaPill}>
-            <Text style={styles.etaPillText}>10 MINS</Text>
-          </View>
-        </View>
-
+      <DarkTabHeader>
         {/* Address Selector Row inside dark header */}
         <TouchableOpacity
           onPress={onOpenAddressSelector}
@@ -135,7 +127,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             Search for &apos;milk&apos;, &apos;chips&apos;, &apos;apples&apos;...
           </Text>
         </TouchableOpacity>
-      </View>
+      </DarkTabHeader>
 
       {/* Main Scrollable Storefront Body */}
       <ScrollView
@@ -256,31 +248,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
-  },
-  topHeader: {
-    backgroundColor: '#362520',
-    paddingHorizontal: 14,
-    paddingTop: 6,
-    paddingBottom: 11,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(16, 185, 129, 0.25)',
-  },
-  brandRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  etaPill: {
-    backgroundColor: '#FACC15',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 999,
-  },
-  etaPillText: {
-    color: '#0f172a',
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 0.4,
   },
   addressRow: {
     flexDirection: 'row',

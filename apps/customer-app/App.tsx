@@ -210,14 +210,17 @@ export function CustomerApp() {
     setTrackingOrderId(orderId);
   };
 
-  const isHomeHeaderVisible =
-    activeTab === 'home' && !searchModalOpen && !checkoutScreenOpen && !trackingOrderId;
+  const isDarkHeaderVisible =
+    activeTab !== 'categories' &&
+    !searchModalOpen &&
+    !checkoutScreenOpen &&
+    !trackingOrderId;
 
   return (
-    <SafeAreaView style={[styles.safeArea, isHomeHeaderVisible && styles.safeAreaDarkHeader]}>
+    <SafeAreaView style={[styles.safeArea, isDarkHeaderVisible && styles.safeAreaDarkHeader]}>
       <StatusBar
-        barStyle={isHomeHeaderVisible ? 'light-content' : 'dark-content'}
-        backgroundColor={isHomeHeaderVisible ? '#362520' : '#ffffff'}
+        barStyle={isDarkHeaderVisible ? 'light-content' : 'dark-content'}
+        backgroundColor={isDarkHeaderVisible ? '#362520' : '#ffffff'}
         translucent={false}
       />
       <View style={styles.container}>

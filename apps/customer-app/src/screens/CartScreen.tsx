@@ -13,6 +13,7 @@ import { useQuery } from '@tanstack/react-query';
 import { formatPaiseToRupees } from '@mymart/shared';
 import { useCartStore } from '../store/cartStore';
 import { getStoreSettings } from '../lib/api';
+import { DarkTabHeader } from '../components/DarkTabHeader';
 
 interface CartScreenProps {
   onProceedToCheckout: () => void;
@@ -77,34 +78,36 @@ export const CartScreen: React.FC<CartScreenProps> = ({
     }
   };
 
-  if (items.length === 0) {
-    return (
-      <View style={styles.emptyContainer}>
-        <Text style={styles.emptyIcon}>🛒</Text>
-        <Text style={styles.emptyTitle}>Your Cart is Empty</Text>
-        <Text style={styles.emptySubtitle}>
-          You haven&apos;t added any groceries to your cart yet. Explore our fresh catalog!
-        </Text>
-        <TouchableOpacity
-          activeOpacity={0.85}
-          onPress={onExploreProducts}
-          style={styles.exploreBtn}
-        >
-          <Text style={styles.exploreBtnText}>Browse Products</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
-
   return (
     <View style={styles.container}>
-      {/* Top Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Shopping Cart ({items.length})</Text>
-        <TouchableOpacity onPress={handleClearCart} style={styles.clearBtn}>
-          <Text style={styles.clearBtnText}>Clear Cart</Text>
-        </TouchableOpacity>
-      </View>
+      <DarkTabHeader
+        title={items.length > 0 ? `Shopping Cart (${items.length})` : 'Shopping Cart'}
+        rightAction={
+          items.length > 0 ? (
+            <TouchableOpacity onPress={handleClearCart} style={styles.clearBtn}>
+              <Text style={styles.clearBtnText}>Clear Cart</Text>
+            </TouchableOpacity>
+          ) : undefined
+        }
+      />
+
+      {items.length === 0 ? (
+        <View style={styles.emptyContainer}>
+          <Text style={styles.emptyIcon}>🛒</Text>
+          <Text style={styles.emptyTitle}>Your Cart is Empty</Text>
+          <Text style={styles.emptySubtitle}>
+            You haven&apos;t added any groceries to your cart yet. Explore our fresh catalog!
+          </Text>
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={onExploreProducts}
+            style={styles.exploreBtn}
+          >
+            <Text style={styles.exploreBtnText}>Browse Products</Text>
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <>
 
       <ScrollView
         style={{ flex: 1 }}
@@ -254,6 +257,8 @@ export const CartScreen: React.FC<CartScreenProps> = ({
           )}
         </TouchableOpacity>
       </View>
+        </>
+      )}
     </View>
   );
 };
@@ -263,29 +268,18 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f8fafc',
   },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingTop: 14,
-    paddingBottom: 10,
-    backgroundColor: '#ffffff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: '#0f172a',
-  },
   clearBtn: {
-    padding: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 8,
+    backgroundColor: 'rgba(244, 63, 94, 0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(253, 164, 175, 0.35)',
   },
   clearBtnText: {
-    fontSize: 12,
-    color: '#e11d48',
-    fontWeight: '700',
+    fontSize: 11.5,
+    color: '#fecdd3',
+    fontWeight: '800',
   },
   scroll: {
     padding: 16,
