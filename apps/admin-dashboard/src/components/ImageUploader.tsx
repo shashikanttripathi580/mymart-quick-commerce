@@ -119,7 +119,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
             </div>
 
             <div className="text-sm font-semibold text-slate-700">
-              {isUploading ? 'Uploading to Cloudflare R2...' : 'Click to upload or drag & drop'}
+              {isUploading ? 'Uploading image...' : 'Click to upload or drag & drop'}
             </div>
             <p className="text-xs text-slate-500">{helperText}</p>
 

@@ -418,14 +418,14 @@ export const ProductForm: React.FC = () => {
         {/* Product Media Card */}
         <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
           <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider pb-3 border-b border-slate-100">
-            Product Image (Cloudflare R2 Storage)
+            Product Image (Cloud Storage)
           </h2>
 
           <ImageUploader
             value={imageUrl}
             onChange={(url) => setImageUrl(url)}
             label="Main Product Photograph"
-            helperText="Direct S3 presigned upload to Cloudflare R2 bucket. Max 5MB."
+            helperText="Uploads directly to Supabase Storage / R2 cloud CDN (max 5MB)."
           />
         </div>
 
