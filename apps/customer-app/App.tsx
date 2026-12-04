@@ -11,10 +11,11 @@ import {
   ToastAndroid,
 } from 'react-native';
 import * as Updates from 'expo-updates';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { Product, Category, CustomerAddress } from '@mymart/shared';
-import { AuthProvider } from './src/context/AuthContext';
+import { AuthProvider, useCustomerAuth } from './src/context/AuthContext';
 import { useCartStore } from './src/store/cartStore';
+import { getCustomerAddresses } from './src/lib/api';
 
 // Screens & Modals
 import { HomeScreen } from './src/screens/HomeScreen';
@@ -59,6 +60,25 @@ export function CustomerApp() {
 
   const { getTotalCount } = useCartStore();
   const cartTotalCount = getTotalCount();
+  const { isAuthenticated } = useCustomerAuth();
+
+  const { data: savedAddresses } = useQuery({
+    queryKey: ['customer-addresses'],
+    queryFn: getCustomerAddresses,
+    enabled: isAuthenticated,
+  });
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setSelectedAddress(null);
+    }
+  }, [isAuthenticated]);
+
+  const activeAddress =
+    selectedAddress ||
+    (isAuthenticated
+      ? savedAddresses?.find((a) => a.is_default) || savedAddresses?.[0] || null
+      : null);
 
   // Immediately fetch & apply new EAS OTA updates on launch so UI fixes show up right away
   useEffect(() => {
@@ -235,8 +255,8 @@ export function CustomerApp() {
                   onSelectCategory={handleSelectCategory}
                   onOpenAddressSelector={() => setAddressModalOpen(true)}
                   selectedAddressText={
-                    selectedAddress
-                      ? `${selectedAddress.area}, ${selectedAddress.city} - ${selectedAddress.pincode}`
+                    activeAddress
+                      ? `${activeAddress.area}, ${activeAddress.city} - ${activeAddress.pincode}`
                       : 'Indiranagar, Bengaluru - 560038'
                   }
                   selectedCategoryId={homeCategoryId}
@@ -263,6 +283,8 @@ export function CustomerApp() {
                 <OrdersListScreen
                   onTrackOrder={(id) => setTrackingOrderId(id)}
                   onExploreProducts={() => navigateToTab('home')}
+                  onOpenCart={() => navigateToTab('cart')}
+                  onOpenAuth={() => setAuthModalOpen(true)}
                 />
               )}
 

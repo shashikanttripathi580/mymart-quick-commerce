@@ -7,6 +7,7 @@ import {
   StyleSheet,
   ActivityIndicator,
   Image,
+  RefreshControl,
 } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { Category, Product, formatPaiseToRupees } from '@mymart/shared';
@@ -31,8 +32,13 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({
 
   const [selectedCatId, setSelectedCatId] = useState<string | null>(initialCategoryId || null);
   const [sortBy, setSortBy] = useState<'featured' | 'price_low' | 'price_high' | 'discount'>('featured');
+  const [refreshing, setRefreshing] = useState(false);
 
-  const { data: categories, isLoading: loadingCategories } = useQuery({
+  const {
+    data: categories,
+    isLoading: loadingCategories,
+    refetch: refetchCategories,
+  } = useQuery({
     queryKey: ['active-categories'],
     queryFn: getActiveCategories,
   });
@@ -44,11 +50,21 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({
     }
   }, [categories, selectedCatId]);
 
-  const { data: products, isLoading: loadingProducts } = useQuery({
+  const {
+    data: products,
+    isLoading: loadingProducts,
+    refetch: refetchProducts,
+  } = useQuery({
     queryKey: ['active-products', selectedCatId],
     queryFn: () => (selectedCatId ? getActiveProducts(selectedCatId) : getActiveProducts()),
     enabled: Boolean(selectedCatId),
   });
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await Promise.all([refetchCategories(), refetchProducts()]);
+    setRefreshing(false);
+  };
 
   const sortedProducts = useMemo(() => {
     if (!products) return [];
@@ -140,6 +156,7 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({
           <ScrollView
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.productsScroll}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
           >
             {loadingProducts ? (
               <ActivityIndicator color="#16a34a" style={{ marginTop: 40 }} />

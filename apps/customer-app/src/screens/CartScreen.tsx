@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   ActivityIndicator,
+  Alert,
 } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { formatPaiseToRupees } from '@mymart/shared';
@@ -39,11 +40,24 @@ export const CartScreen: React.FC<CartScreenProps> = ({
   const isFreeDelivery = subtotal >= freeDeliveryThreshold;
   const deliveryFee = isFreeDelivery ? 0 : standardDeliveryFee;
   const totalPayable = subtotal + deliveryFee;
+  const isStoreOpen = storeSettings ? storeSettings.is_store_open : true;
 
   const amountNeededForFreeDelivery = Math.max(0, freeDeliveryThreshold - subtotal);
   const freeDeliveryProgress = Math.min(1, subtotal / freeDeliveryThreshold);
 
+  const handleClearCart = () => {
+    Alert.alert(
+      'Clear Cart?',
+      'Remove all items from your shopping cart?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Clear', style: 'destructive', onPress: clearCart },
+      ]
+    );
+  };
+
   const handleCheckoutPress = async () => {
+    if (!isStoreOpen) return;
     setIsRevalidating(true);
     setValidationAlerts([]);
 
@@ -87,7 +101,7 @@ export const CartScreen: React.FC<CartScreenProps> = ({
       {/* Top Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Shopping Cart ({items.length})</Text>
-        <TouchableOpacity onPress={clearCart} style={styles.clearBtn}>
+        <TouchableOpacity onPress={handleClearCart} style={styles.clearBtn}>
           <Text style={styles.clearBtnText}>Clear Cart</Text>
         </TouchableOpacity>
       </View>
@@ -97,6 +111,15 @@ export const CartScreen: React.FC<CartScreenProps> = ({
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scroll}
       >
+        {!isStoreOpen && (
+          <View style={styles.storeClosedBox}>
+            <Text style={styles.storeClosedHeading}>Store Currently Closed</Text>
+            <Text style={styles.storeClosedMsg}>
+              Checkout is paused until the store reopens. Your saved cart items will stay here.
+            </Text>
+          </View>
+        )}
+
         {/* Revalidation alerts if any */}
         {validationAlerts.length > 0 && (
           <View style={styles.alertBox}>
@@ -219,13 +242,15 @@ export const CartScreen: React.FC<CartScreenProps> = ({
         <TouchableOpacity
           activeOpacity={0.85}
           onPress={handleCheckoutPress}
-          disabled={isRevalidating}
-          style={styles.checkoutBtn}
+          disabled={isRevalidating || !isStoreOpen}
+          style={[styles.checkoutBtn, !isStoreOpen && styles.checkoutBtnDisabled]}
         >
           {isRevalidating ? (
             <ActivityIndicator color="#ffffff" />
           ) : (
-            <Text style={styles.checkoutBtnText}>Select Address & Pay →</Text>
+            <Text style={styles.checkoutBtnText}>
+              {isStoreOpen ? 'Select Address & Pay →' : 'Store Closed'}
+            </Text>
           )}
         </TouchableOpacity>
       </View>
@@ -308,6 +333,25 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 12,
     marginBottom: 12,
+  },
+  storeClosedBox: {
+    backgroundColor: '#fff1f2',
+    borderWidth: 1,
+    borderColor: '#fecdd3',
+    borderRadius: 14,
+    padding: 12,
+    marginBottom: 12,
+  },
+  storeClosedHeading: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#e11d48',
+    marginBottom: 2,
+  },
+  storeClosedMsg: {
+    fontSize: 11,
+    color: '#9f1239',
+    lineHeight: 16,
   },
   alertHeading: {
     fontSize: 12,
@@ -515,6 +559,11 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: 6,
     elevation: 3,
+  },
+  checkoutBtnDisabled: {
+    backgroundColor: '#94a3b8',
+    shadowOpacity: 0,
+    elevation: 0,
   },
   checkoutBtnText: {
     color: '#ffffff',

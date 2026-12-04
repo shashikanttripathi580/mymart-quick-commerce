@@ -4,6 +4,8 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  Pressable,
+  ScrollView,
   StyleSheet,
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -81,25 +83,32 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onSuccess }) => {
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      style={styles.overlay}
-    >
-      <View style={styles.container}>
-        <View style={styles.header}>
-          <Text style={styles.title}>
-            {mode === 'signin' ? 'Sign In to Mega Mart' : 'Create Customer Account'}
-          </Text>
-          <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
-            <Text style={styles.closeBtnText}>✕</Text>
-          </TouchableOpacity>
-        </View>
+    <View style={styles.overlay}>
+      <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={styles.keyboardView}
+      >
+        <View style={styles.container}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            bounces={false}
+          >
+            <View style={styles.header}>
+              <Text style={styles.title}>
+                {mode === 'signin' ? 'Sign In to Mega Mart' : 'Create Customer Account'}
+              </Text>
+              <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
+                <Text style={styles.closeBtnText}>✕</Text>
+              </TouchableOpacity>
+            </View>
 
-        <Text style={styles.subtitle}>
-          {mode === 'signin'
-            ? 'Access your saved addresses and track quick deliveries'
-            : 'Get groceries delivered in 10-15 minutes at lowest prices'}
-        </Text>
+            <Text style={styles.subtitle}>
+              {mode === 'signin'
+                ? 'Access your saved addresses and track quick deliveries'
+                : 'Get groceries delivered in 10-15 minutes at lowest prices'}
+            </Text>
 
         {errorMsg && (
           <View style={styles.errorBox}>
@@ -185,12 +194,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onSuccess }) => {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={onClose} style={styles.guestBtn}>
-            <Text style={styles.guestBtnText}>Continue Browsing as Guest</Text>
-          </TouchableOpacity>
+              <TouchableOpacity onPress={onClose} style={styles.guestBtn}>
+                <Text style={styles.guestBtnText}>Continue Browsing as Guest</Text>
+              </TouchableOpacity>
+            </View>
+          </ScrollView>
         </View>
-      </View>
-    </KeyboardAvoidingView>
+      </KeyboardAvoidingView>
+    </View>
   );
 };
 
@@ -204,6 +215,10 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.6)',
     justifyContent: 'flex-end',
     zIndex: 999,
+  },
+  keyboardView: {
+    width: '100%',
+    maxHeight: '90%',
   },
   container: {
     backgroundColor: '#ffffff',

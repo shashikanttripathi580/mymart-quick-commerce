@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,51 +7,112 @@ import {
   StyleSheet,
   ActivityIndicator,
   Image,
+  RefreshControl,
+  Alert,
+  ToastAndroid,
+  Platform,
 } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Order, formatPaiseToRupees, ORDER_STATUS_DETAILS } from '@mymart/shared';
 import { getCustomerOrders } from '../lib/api';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { useCustomerAuth } from '../context/AuthContext';
 import { useCartStore } from '../store/cartStore';
 
 interface OrdersListScreenProps {
   onTrackOrder: (orderId: string) => void;
   onExploreProducts: () => void;
+  onOpenCart: () => void;
+  onOpenAuth?: () => void;
 }
 
 export const OrdersListScreen: React.FC<OrdersListScreenProps> = ({
   onTrackOrder,
   onExploreProducts,
+  onOpenCart,
+  onOpenAuth,
 }) => {
-  const { addItem } = useCartStore();
+  const queryClient = useQueryClient();
+  const { user, isAuthenticated } = useCustomerAuth();
+  const { addItem, updateQuantity, getItemQuantity, revalidateCart } = useCartStore();
+  const [refreshing, setRefreshing] = useState(false);
+  const [reorderingId, setReorderingId] = useState<string | null>(null);
 
   const { data: orders, isLoading, refetch } = useQuery({
-    queryKey: ['customer-orders'],
+    queryKey: ['customer-orders', user?.id ?? 'guest'],
     queryFn: getCustomerOrders,
+    enabled: !isSupabaseConfigured || isAuthenticated,
   });
 
-  const handleReorder = (order: Order) => {
-    order.order_items?.forEach((item) => {
-      // Create minimal product representation for reorder
-      addItem({
-        id: item.product_id,
-        name: item.product_name_snapshot,
-        slug: '',
-        sku: '',
-        brand: '',
-        category_id: '',
-        unit_label: item.unit_label_snapshot,
-        description: null,
-        selling_price_paise: item.unit_price_paise,
-        mrp_paise: item.unit_price_paise,
-        stock_quantity: 99,
-        low_stock_threshold: 5,
-        image_urls: [item.product_image_snapshot],
-        is_active: true,
-        is_featured: false,
-        created_at: '',
-        updated_at: '',
+  useEffect(() => {
+    if (!isSupabaseConfigured || !user?.id) return;
+
+    const channel = supabase
+      .channel(`customer_orders_${user.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'orders',
+          filter: `user_id=eq.${user.id}`,
+        },
+        () => {
+          queryClient.invalidateQueries({ queryKey: ['customer-orders'] });
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user?.id, queryClient]);
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await refetch();
+    setRefreshing(false);
+  };
+
+  const handleReorder = async (order: Order) => {
+    if (!order.order_items || order.order_items.length === 0) return;
+    setReorderingId(order.id);
+    try {
+      order.order_items.forEach((item) => {
+        const currentQty = getItemQuantity(item.product_id);
+        const targetQty = currentQty + item.quantity;
+        addItem({
+          id: item.product_id,
+          name: item.product_name_snapshot,
+          slug: '',
+          sku: '',
+          brand: '',
+          category_id: '',
+          unit_label: item.unit_label_snapshot,
+          description: null,
+          selling_price_paise: item.unit_price_paise,
+          mrp_paise: item.unit_price_paise,
+          stock_quantity: Math.max(99, targetQty),
+          low_stock_threshold: 5,
+          image_urls: [item.product_image_snapshot],
+          is_active: true,
+          is_featured: false,
+          created_at: '',
+          updated_at: '',
+        });
+        updateQuantity(item.product_id, targetQty);
       });
-    });
+
+      const validation = await revalidateCart();
+      if (!validation.isValid && validation.changes.length > 0) {
+        Alert.alert('Reorder Updated', validation.changes.join('\n'));
+      } else if (Platform.OS === 'android') {
+        ToastAndroid.show('Items added to cart', ToastAndroid.SHORT);
+      }
+      onOpenCart();
+    } finally {
+      setReorderingId(null);
+    }
   };
 
   return (
@@ -61,8 +122,29 @@ export const OrdersListScreen: React.FC<OrdersListScreenProps> = ({
         <Text style={styles.headerTitle}>My Orders</Text>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
-        {isLoading ? (
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scroll}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+      >
+        {isSupabaseConfigured && !isAuthenticated ? (
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyIcon}>🔐</Text>
+            <Text style={styles.emptyTitle}>Sign In to View Orders</Text>
+            <Text style={styles.emptySubtitle}>
+              Sign in with your account to track live deliveries and view past orders.
+            </Text>
+            {onOpenAuth ? (
+              <TouchableOpacity onPress={onOpenAuth} style={styles.browseBtn}>
+                <Text style={styles.browseBtnText}>Sign In / Sign Up</Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity onPress={onExploreProducts} style={styles.browseBtn}>
+                <Text style={styles.browseBtnText}>Browse Groceries</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        ) : isLoading ? (
           <ActivityIndicator color="#16a34a" style={{ marginTop: 40 }} />
         ) : orders && orders.length > 0 ? (
           orders.map((order) => {
@@ -126,9 +208,12 @@ export const OrdersListScreen: React.FC<OrdersListScreenProps> = ({
                   <View style={styles.actionsRow}>
                     <TouchableOpacity
                       onPress={() => handleReorder(order)}
+                      disabled={reorderingId === order.id}
                       style={styles.reorderBtn}
                     >
-                      <Text style={styles.reorderBtnText}>Reorder</Text>
+                      <Text style={styles.reorderBtnText}>
+                        {reorderingId === order.id ? 'Adding...' : 'Reorder'}
+                      </Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity

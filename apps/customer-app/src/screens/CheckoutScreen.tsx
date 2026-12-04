@@ -10,6 +10,8 @@ import {
   TextInput,
   Image,
   Linking,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { PaymentMethod, formatPaiseToRupees, formatIndianAddress } from '@mymart/shared';
@@ -173,7 +175,10 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
   };
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      style={styles.container}
+    >
       {/* Top Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={onBack} style={styles.backBtn}>
@@ -416,7 +421,7 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
           )}
         </TouchableOpacity>
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 

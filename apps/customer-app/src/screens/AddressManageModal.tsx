@@ -5,6 +5,9 @@ import {
   ScrollView,
   TextInput,
   TouchableOpacity,
+  Pressable,
+  KeyboardAvoidingView,
+  Platform,
   StyleSheet,
   ActivityIndicator,
 } from 'react-native';
@@ -126,17 +129,26 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
 
   return (
     <View style={styles.overlay}>
-      <View style={styles.container}>
-        <View style={styles.header}>
-          <Text style={styles.headerTitle}>
-            {isAddingNew ? 'Add New Delivery Address' : 'Saved Delivery Addresses'}
-          </Text>
-          <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
-            <Text style={styles.closeBtnText}>✕</Text>
-          </TouchableOpacity>
-        </View>
+      <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={styles.keyboardWrapper}
+      >
+        <View style={styles.container}>
+          <View style={styles.header}>
+            <Text style={styles.headerTitle}>
+              {isAddingNew ? 'Add New Delivery Address' : 'Saved Delivery Addresses'}
+            </Text>
+            <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
+              <Text style={styles.closeBtnText}>✕</Text>
+            </TouchableOpacity>
+          </View>
 
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={styles.scroll}
+          >
           {isAddingNew ? (
             <View style={styles.formContainer}>
               {formError && (
@@ -328,9 +340,10 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
                 </View>
               )}
             </View>
-          )}
-        </ScrollView>
-      </View>
+            )}
+          </ScrollView>
+        </View>
+      </KeyboardAvoidingView>
     </View>
   );
 };
@@ -346,11 +359,15 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     zIndex: 999,
   },
+  keyboardWrapper: {
+    width: '100%',
+    maxHeight: '90%',
+  },
   container: {
     backgroundColor: '#ffffff',
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
-    maxHeight: '90%',
+    maxHeight: '100%',
     minHeight: '60%',
     width: '100%',
   },
