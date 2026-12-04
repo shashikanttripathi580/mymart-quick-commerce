@@ -19,26 +19,19 @@ import {
 import { ProductCard } from '../components/ProductCard';
 import { CategoryPill } from '../components/CategoryPill';
 import { BannerCarousel } from '../components/BannerCarousel';
-import { DarkTabHeader } from '../components/DarkTabHeader';
 import { useCartStore } from '../store/cartStore';
 
 interface HomeScreenProps {
   onSelectProduct: (product: Product) => void;
-  onOpenSearch: () => void;
   onOpenCart: () => void;
   onSelectCategory: (category: Category) => void;
-  onOpenAddressSelector: () => void;
-  selectedAddressText: string;
   selectedCategoryId?: string | null;
   onChangeSelectedCategoryId?: (categoryId: string | null) => void;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   onSelectProduct,
-  onOpenSearch,
   onOpenCart,
-  onOpenAddressSelector,
-  selectedAddressText,
   selectedCategoryId: controlledCategoryId,
   onChangeSelectedCategoryId,
 }) => {
@@ -101,34 +94,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   return (
     <View style={styles.container}>
-      {/* Unified Espresso Storefront Header matching Mega Mart web preview */}
-      <DarkTabHeader>
-        {/* Address Selector Row inside dark header */}
-        <TouchableOpacity
-          onPress={onOpenAddressSelector}
-          activeOpacity={0.8}
-          style={styles.addressRow}
-        >
-          <Text style={styles.addressPin}>📍</Text>
-          <Text style={styles.addressText} numberOfLines={1}>
-            {selectedAddressText || 'Indiranagar, Bengaluru - 560038'}
-          </Text>
-          <Text style={styles.addressChevron}>›</Text>
-        </TouchableOpacity>
-
-        {/* Crisp White Search Input inside dark header */}
-        <TouchableOpacity
-          activeOpacity={0.92}
-          onPress={onOpenSearch}
-          style={styles.searchBar}
-        >
-          <Text style={styles.searchIcon}>🔍</Text>
-          <Text style={styles.searchPlaceholder}>
-            Search for &apos;milk&apos;, &apos;chips&apos;, &apos;apples&apos;...
-          </Text>
-        </TouchableOpacity>
-      </DarkTabHeader>
-
       {/* Main Scrollable Storefront Body */}
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -248,50 +213,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
-  },
-  addressRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 5,
-    marginBottom: 8,
-    gap: 5,
-  },
-  addressPin: {
-    fontSize: 12,
-  },
-  addressText: {
-    color: '#E2E8F0',
-    fontSize: 12,
-    fontWeight: '600',
-    maxWidth: '82%',
-  },
-  addressChevron: {
-    color: '#CBD5E1',
-    fontSize: 15,
-    fontWeight: '700',
-    marginLeft: 2,
-  },
-  searchBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#ffffff',
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 8.5,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-  searchIcon: {
-    fontSize: 14,
-    marginRight: 8,
-  },
-  searchPlaceholder: {
-    color: '#94a3b8',
-    fontSize: 12.5,
-    fontWeight: '500',
   },
   scrollContent: {
     paddingBottom: 95,

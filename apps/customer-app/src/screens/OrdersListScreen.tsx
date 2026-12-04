@@ -18,7 +18,6 @@ import { getCustomerOrders } from '../lib/api';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useCustomerAuth } from '../context/AuthContext';
 import { useCartStore } from '../store/cartStore';
-import { DarkTabHeader } from '../components/DarkTabHeader';
 
 interface OrdersListScreenProps {
   onTrackOrder: (orderId: string) => void;
@@ -118,10 +117,7 @@ export const OrdersListScreen: React.FC<OrdersListScreenProps> = ({
 
   return (
     <View style={styles.container}>
-      {/* Espresso Brand Header */}
-      <DarkTabHeader />
-
-      {/* White Title Header below brand bar */}
+      {/* White Title Header below shared brand bar */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>My Orders</Text>
       </View>

@@ -11,7 +11,6 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { useCustomerAuth } from '../context/AuthContext';
 import { getStoreSettings } from '../lib/api';
-import { DarkTabHeader } from '../components/DarkTabHeader';
 
 interface ProfileScreenProps {
   onOpenOrders: () => void;
@@ -47,10 +46,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
   return (
     <View style={styles.container}>
-      {/* Espresso Brand Header */}
-      <DarkTabHeader />
-
-      {/* White Title Header below brand bar */}
+      {/* White Title Header below shared brand bar */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>My Account</Text>
       </View>

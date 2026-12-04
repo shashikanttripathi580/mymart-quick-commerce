@@ -29,6 +29,7 @@ import { CheckoutScreen } from './src/screens/CheckoutScreen';
 import { OrderTrackingScreen } from './src/screens/OrderTrackingScreen';
 import { AddressManageModal } from './src/screens/AddressManageModal';
 import { AuthModal } from './src/screens/AuthModal';
+import { DarkTabHeader } from './src/components/DarkTabHeader';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -224,6 +225,19 @@ export function CustomerApp() {
         translucent={false}
       />
       <View style={styles.container}>
+        {/* Shared Espresso Storefront Header down through Search on Home, Cart, Orders, Profile */}
+        {isDarkHeaderVisible && (
+          <DarkTabHeader
+            selectedAddressText={
+              activeAddress
+                ? `${activeAddress.area}, ${activeAddress.city} - ${activeAddress.pincode}`
+                : 'Indiranagar, Bengaluru - 560038'
+            }
+            onOpenAddressSelector={() => setAddressModalOpen(true)}
+            onOpenSearch={() => setSearchModalOpen(true)}
+          />
+        )}
+
         {/* Main Content Area (Active Tab, or Search / Checkout / Tracking above the bottom Tab Bar) */}
         <View style={styles.content}>
           {searchModalOpen ? (
@@ -253,15 +267,8 @@ export function CustomerApp() {
               {activeTab === 'home' && (
                 <HomeScreen
                   onSelectProduct={(p) => setSelectedProduct(p)}
-                  onOpenSearch={() => setSearchModalOpen(true)}
                   onOpenCart={() => navigateToTab('cart')}
                   onSelectCategory={handleSelectCategory}
-                  onOpenAddressSelector={() => setAddressModalOpen(true)}
-                  selectedAddressText={
-                    activeAddress
-                      ? `${activeAddress.area}, ${activeAddress.city} - ${activeAddress.pincode}`
-                      : 'Indiranagar, Bengaluru - 560038'
-                  }
                   selectedCategoryId={homeCategoryId}
                   onChangeSelectedCategoryId={setHomeCategoryId}
                 />

@@ -13,7 +13,6 @@ import { useQuery } from '@tanstack/react-query';
 import { formatPaiseToRupees } from '@mymart/shared';
 import { useCartStore } from '../store/cartStore';
 import { getStoreSettings } from '../lib/api';
-import { DarkTabHeader } from '../components/DarkTabHeader';
 
 interface CartScreenProps {
   onProceedToCheckout: () => void;
@@ -80,8 +79,6 @@ export const CartScreen: React.FC<CartScreenProps> = ({
 
   return (
     <View style={styles.container}>
-      <DarkTabHeader />
-
       {items.length === 0 ? (
         <View style={styles.emptyContainer}>
           <Text style={styles.emptyIcon}>🛒</Text>
