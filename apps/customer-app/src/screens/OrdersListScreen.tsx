@@ -119,7 +119,12 @@ export const OrdersListScreen: React.FC<OrdersListScreenProps> = ({
   return (
     <View style={styles.container}>
       {/* Espresso Brand Header */}
-      <DarkTabHeader title="My Orders" />
+      <DarkTabHeader />
+
+      {/* White Title Header below brand bar */}
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>My Orders</Text>
+      </View>
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -247,6 +252,19 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
+  },
+  header: {
+    paddingHorizontal: 16,
+    paddingTop: 14,
+    paddingBottom: 10,
+    backgroundColor: '#ffffff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#f1f5f9',
+  },
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: '900',
+    color: '#0f172a',
   },
   scroll: {
     padding: 16,

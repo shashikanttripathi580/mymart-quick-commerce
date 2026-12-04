@@ -80,16 +80,7 @@ export const CartScreen: React.FC<CartScreenProps> = ({
 
   return (
     <View style={styles.container}>
-      <DarkTabHeader
-        title={items.length > 0 ? `Shopping Cart (${items.length})` : 'Shopping Cart'}
-        rightAction={
-          items.length > 0 ? (
-            <TouchableOpacity onPress={handleClearCart} style={styles.clearBtn}>
-              <Text style={styles.clearBtnText}>Clear Cart</Text>
-            </TouchableOpacity>
-          ) : undefined
-        }
-      />
+      <DarkTabHeader />
 
       {items.length === 0 ? (
         <View style={styles.emptyContainer}>
@@ -108,6 +99,13 @@ export const CartScreen: React.FC<CartScreenProps> = ({
         </View>
       ) : (
         <>
+          {/* White Page Title Bar below brand header */}
+          <View style={styles.header}>
+            <Text style={styles.headerTitle}>Shopping Cart ({items.length})</Text>
+            <TouchableOpacity onPress={handleClearCart} style={styles.clearBtn}>
+              <Text style={styles.clearBtnText}>Clear Cart</Text>
+            </TouchableOpacity>
+          </View>
 
       <ScrollView
         style={{ flex: 1 }}
@@ -268,18 +266,29 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f8fafc',
   },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingTop: 14,
+    paddingBottom: 10,
+    backgroundColor: '#ffffff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#f1f5f9',
+  },
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: '900',
+    color: '#0f172a',
+  },
   clearBtn: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 8,
-    backgroundColor: 'rgba(244, 63, 94, 0.16)',
-    borderWidth: 1,
-    borderColor: 'rgba(253, 164, 175, 0.35)',
+    padding: 4,
   },
   clearBtnText: {
-    fontSize: 11.5,
-    color: '#fecdd3',
-    fontWeight: '800',
+    fontSize: 12,
+    color: '#e11d48',
+    fontWeight: '700',
   },
   scroll: {
     padding: 16,
