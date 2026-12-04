@@ -189,6 +189,51 @@ export async function addCustomerAddress(
   return data as CustomerAddress;
 }
 
+export async function updateCustomerAddress(
+  id: string,
+  address: Omit<CustomerAddress, 'id' | 'user_id' | 'created_at'>
+): Promise<CustomerAddress> {
+  if (!isSupabaseConfigured) {
+    if (address.is_default) {
+      localAddresses = localAddresses.map((a) => ({ ...a, is_default: false }));
+    }
+    let updatedAddr: CustomerAddress | undefined;
+    localAddresses = localAddresses.map((a) => {
+      if (a.id === id) {
+        updatedAddr = { ...a, ...address };
+        return updatedAddr;
+      }
+      return a;
+    });
+    if (!updatedAddr) throw new Error('Address not found');
+    return updatedAddr;
+  }
+
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) {
+    throw new Error('Please sign in first to update a delivery address.');
+  }
+
+  if (address.is_default) {
+    await supabase
+      .from('customer_addresses')
+      .update({ is_default: false })
+      .eq('user_id', session.user.id)
+      .neq('id', id);
+  }
+
+  const { data, error } = await supabase
+    .from('customer_addresses')
+    .update({ ...address })
+    .eq('id', id)
+    .eq('user_id', session.user.id)
+    .select()
+    .single();
+
+  if (error) throw new Error(error.message);
+  return data as CustomerAddress;
+}
+
 export async function deleteCustomerAddress(id: string): Promise<void> {
   if (!isSupabaseConfigured) {
     localAddresses = localAddresses.filter((a) => a.id !== id);

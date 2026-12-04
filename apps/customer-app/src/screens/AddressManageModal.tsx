@@ -20,7 +20,13 @@ import {
   formatIndianAddress,
   INDIAN_STATES,
 } from '@mymart/shared';
-import { getCustomerAddresses, addCustomerAddress, deleteCustomerAddress, getStoreSettings } from '../lib/api';
+import {
+  getCustomerAddresses,
+  addCustomerAddress,
+  updateCustomerAddress,
+  deleteCustomerAddress,
+  getStoreSettings,
+} from '../lib/api';
 
 interface AddressManageModalProps {
   onClose: () => void;
@@ -35,13 +41,15 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
 }) => {
   const queryClient = useQueryClient();
 
-  const [isAddingNew, setIsAddingNew] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
 
   React.useEffect(() => {
     if (!backHandlerRef) return;
     backHandlerRef.current = () => {
-      if (isAddingNew) {
-        setIsAddingNew(false);
+      if (isFormOpen) {
+        setIsFormOpen(false);
+        setEditingAddressId(null);
         return true;
       }
       return false;
@@ -49,7 +57,7 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
     return () => {
       backHandlerRef.current = null;
     };
-  }, [backHandlerRef, isAddingNew]);
+  }, [backHandlerRef, isFormOpen]);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [houseNumber, setHouseNumber] = useState('');
@@ -62,6 +70,38 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
   const [isDefault, setIsDefault] = useState(true);
   const [formError, setFormError] = useState<string | null>(null);
 
+  const openAddForm = () => {
+    setFormError(null);
+    setEditingAddressId(null);
+    setFullName('');
+    setPhone('');
+    setHouseNumber('');
+    setStreet('');
+    setArea('');
+    setLandmark('');
+    setCity('Bengaluru');
+    setState('Karnataka');
+    setPincode('560038');
+    setIsDefault(true);
+    setIsFormOpen(true);
+  };
+
+  const openEditForm = (addr: CustomerAddress) => {
+    setFormError(null);
+    setEditingAddressId(addr.id);
+    setFullName(addr.full_name);
+    setPhone(addr.phone);
+    setHouseNumber(addr.house_number);
+    setStreet(addr.street);
+    setArea(addr.area);
+    setLandmark(addr.landmark || '');
+    setCity(addr.city);
+    setState(addr.state);
+    setPincode(addr.pincode);
+    setIsDefault(addr.is_default);
+    setIsFormOpen(true);
+  };
+
   const { data: addresses, isLoading } = useQuery({
     queryKey: ['customer-addresses'],
     queryFn: getCustomerAddresses,
@@ -72,7 +112,7 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
     queryFn: getStoreSettings,
   });
 
-  const addMutation = useMutation({
+  const saveMutation = useMutation({
     mutationFn: async () => {
       setFormError(null);
 
@@ -95,7 +135,7 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
         );
       }
 
-      return addCustomerAddress({
+      const payload = {
         full_name: fullName.trim(),
         phone: normalizeIndianMobile(phone),
         house_number: houseNumber.trim(),
@@ -106,13 +146,22 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
         state: state.trim(),
         pincode: pincode.trim(),
         is_default: isDefault,
-      });
+      };
+
+      if (editingAddressId) {
+        return updateCustomerAddress(editingAddressId, payload);
+      }
+      return addCustomerAddress(payload);
     },
-    onSuccess: (newAddress) => {
+    onSuccess: (savedAddress) => {
+      const wasEditing = Boolean(editingAddressId);
       queryClient.invalidateQueries({ queryKey: ['customer-addresses'] });
-      setIsAddingNew(false);
-      if (onSelectAddress) {
-        onSelectAddress(newAddress);
+      setIsFormOpen(false);
+      setEditingAddressId(null);
+      if (!wasEditing && onSelectAddress) {
+        onSelectAddress(savedAddress);
+      } else if (wasEditing && savedAddress.is_default && onSelectAddress) {
+        onSelectAddress(savedAddress);
       }
     },
     onError: (err: Error) => {
@@ -137,7 +186,11 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
         <View style={styles.container}>
           <View style={styles.header}>
             <Text style={styles.headerTitle}>
-              {isAddingNew ? 'Add New Delivery Address' : 'Saved Delivery Addresses'}
+              {isFormOpen
+                ? editingAddressId
+                  ? 'Edit Delivery Address'
+                  : 'Add New Delivery Address'
+                : 'Saved Delivery Addresses'}
             </Text>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
               <Text style={styles.closeBtnText}>✕</Text>
@@ -149,7 +202,7 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={styles.scroll}
           >
-          {isAddingNew ? (
+          {isFormOpen ? (
             <View style={styles.formContainer}>
               {formError && (
                 <View style={styles.errorBox}>
@@ -265,20 +318,25 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
 
               <View style={styles.formActions}>
                 <TouchableOpacity
-                  onPress={() => setIsAddingNew(false)}
+                  onPress={() => {
+                    setIsFormOpen(false);
+                    setEditingAddressId(null);
+                  }}
                   style={styles.cancelBtn}
                 >
                   <Text style={styles.cancelBtnText}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  onPress={() => addMutation.mutate()}
-                  disabled={addMutation.isPending}
+                  onPress={() => saveMutation.mutate()}
+                  disabled={saveMutation.isPending}
                   style={styles.saveBtn}
                 >
-                  {addMutation.isPending ? (
+                  {saveMutation.isPending ? (
                     <ActivityIndicator color="#ffffff" />
                   ) : (
-                    <Text style={styles.saveBtnText}>Save Address</Text>
+                    <Text style={styles.saveBtnText}>
+                      {editingAddressId ? 'Update Address' : 'Save Address'}
+                    </Text>
                   )}
                 </TouchableOpacity>
               </View>
@@ -286,10 +344,7 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
           ) : (
             <View style={styles.listContainer}>
               <TouchableOpacity
-                onPress={() => {
-                  setFormError(null);
-                  setIsAddingNew(true);
-                }}
+                onPress={openAddForm}
                 style={styles.addNewButton}
               >
                 <Text style={styles.addNewButtonText}>+ Add New Address</Text>
@@ -325,6 +380,12 @@ export const AddressManageModal: React.FC<AddressManageModalProps> = ({
                     </Text>
 
                     <View style={styles.cardActions}>
+                      <TouchableOpacity
+                        onPress={() => openEditForm(addr)}
+                        style={styles.editBtn}
+                      >
+                        <Text style={styles.editBtnText}>Edit</Text>
+                      </TouchableOpacity>
                       <TouchableOpacity
                         onPress={() => deleteMutation.mutate(addr.id)}
                         style={styles.deleteBtn}
@@ -552,10 +613,20 @@ const styles = StyleSheet.create({
   cardActions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
+    gap: 12,
     marginTop: 8,
     paddingTop: 8,
     borderTopWidth: 1,
     borderTopColor: '#f1f5f9',
+  },
+  editBtn: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  editBtnText: {
+    color: '#059669',
+    fontSize: 11,
+    fontWeight: '800',
   },
   deleteBtn: {
     paddingHorizontal: 8,

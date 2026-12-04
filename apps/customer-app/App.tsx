@@ -11,6 +11,7 @@ import {
   ToastAndroid,
 } from 'react-native';
 import * as Updates from 'expo-updates';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { Product, Category, CustomerAddress } from '@mymart/shared';
 import { AuthProvider, useCustomerAuth } from './src/context/AuthContext';
@@ -42,6 +43,8 @@ const queryClient = new QueryClient({
 
 type TabType = 'home' | 'categories' | 'cart' | 'orders' | 'profile';
 
+const CACHED_ADDRESS_KEY = 'mymart-active-address';
+
 export function CustomerApp() {
   const [activeTab, setActiveTab] = useState<TabType>('home');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -52,6 +55,8 @@ export function CustomerApp() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [selectedCategoryFromHome, setSelectedCategoryFromHome] = useState<Category | null>(null);
   const [selectedAddress, setSelectedAddress] = useState<CustomerAddress | null>(null);
+  const [cachedAddress, setCachedAddress] = useState<CustomerAddress | null>(null);
+  const [cacheLoaded, setCacheLoaded] = useState(false);
   const [homeCategoryId, setHomeCategoryId] = useState<string | null>(null);
 
   const tabHistoryRef = useRef<TabType[]>(['home']);
@@ -61,25 +66,76 @@ export function CustomerApp() {
 
   const { getTotalCount } = useCartStore();
   const cartTotalCount = getTotalCount();
-  const { isAuthenticated } = useCustomerAuth();
+  const { isAuthenticated, loading: authLoading } = useCustomerAuth();
 
-  const { data: savedAddresses } = useQuery({
+  const { data: savedAddresses, isLoading: addressesLoading } = useQuery({
     queryKey: ['customer-addresses'],
     queryFn: getCustomerAddresses,
     enabled: isAuthenticated,
   });
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      setSelectedAddress(null);
-    }
-  }, [isAuthenticated]);
+    let mounted = true;
+    AsyncStorage.getItem(CACHED_ADDRESS_KEY)
+      .then((raw) => {
+        if (mounted && raw) {
+          setCachedAddress(JSON.parse(raw) as CustomerAddress);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (mounted) setCacheLoaded(true);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
-  const activeAddress =
-    selectedAddress ||
+  useEffect(() => {
+    if (!authLoading && !isAuthenticated) {
+      setSelectedAddress(null);
+      setCachedAddress(null);
+      void AsyncStorage.removeItem(CACHED_ADDRESS_KEY);
+    }
+  }, [authLoading, isAuthenticated]);
+
+  const resolvedSelected =
+    selectedAddress && savedAddresses
+      ? savedAddresses.find((a) => a.id === selectedAddress.id) || null
+      : selectedAddress;
+
+  const liveAddress =
+    resolvedSelected ||
     (isAuthenticated
       ? savedAddresses?.find((a) => a.is_default) || savedAddresses?.[0] || null
       : null);
+
+  useEffect(() => {
+    if (!authLoading && isAuthenticated && !addressesLoading) {
+      if (liveAddress) {
+        setCachedAddress(liveAddress);
+        void AsyncStorage.setItem(CACHED_ADDRESS_KEY, JSON.stringify(liveAddress));
+      } else {
+        setCachedAddress(null);
+        void AsyncStorage.removeItem(CACHED_ADDRESS_KEY);
+      }
+    }
+  }, [authLoading, isAuthenticated, addressesLoading, liveAddress]);
+
+  const activeAddress =
+    !authLoading && isAuthenticated && !addressesLoading
+      ? liveAddress
+      : isAuthenticated || authLoading
+      ? cachedAddress
+      : null;
+  const isAddressResolving = !cacheLoaded || authLoading || (isAuthenticated && addressesLoading);
+  const addressHeaderText = activeAddress
+    ? `${activeAddress.area}, ${activeAddress.city} - ${activeAddress.pincode}`
+    : isAddressResolving
+    ? 'Loading delivery address...'
+    : isAuthenticated
+    ? 'Tap to add delivery address'
+    : 'Indiranagar, Bengaluru - 560038';
 
   // Immediately fetch & apply new EAS OTA updates on launch so UI fixes show up right away
   useEffect(() => {
@@ -228,11 +284,7 @@ export function CustomerApp() {
         {/* Shared Espresso Storefront Header down through Search on Home, Cart, Orders, Profile */}
         {isDarkHeaderVisible && (
           <DarkTabHeader
-            selectedAddressText={
-              activeAddress
-                ? `${activeAddress.area}, ${activeAddress.city} - ${activeAddress.pincode}`
-                : 'Indiranagar, Bengaluru - 560038'
-            }
+            selectedAddressText={addressHeaderText}
             onOpenAddressSelector={() => setAddressModalOpen(true)}
             onOpenSearch={() => setSearchModalOpen(true)}
           />
