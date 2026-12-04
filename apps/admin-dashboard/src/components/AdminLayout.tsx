@@ -239,9 +239,9 @@ export const AdminLayout: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
       {/* Sidebar for Desktop */}
-      <aside className="hidden md:flex flex-col w-64 bg-slate-900 text-white flex-shrink-0 min-h-screen border-r border-slate-800">
+      <aside className="hidden md:flex flex-col w-64 bg-slate-900 text-white flex-shrink-0 md:sticky md:top-0 md:h-screen overflow-hidden border-r border-slate-800">
         {/* Brand Header */}
-        <div className="p-6 border-b border-slate-800 flex items-center justify-between">
+        <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-2.5">
             <MegaMartLogo size="md" variant="dark" />
             <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
@@ -251,14 +251,14 @@ export const AdminLayout: React.FC = () => {
         </div>
 
         {/* Navigation Items */}
-        <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
+        <nav className="flex-1 min-h-0 px-3 py-3 space-y-1 overflow-y-auto">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.exact}
               className={({ isActive }) =>
-                `flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all ${
+                `flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl font-medium text-sm transition-all ${
                   isActive
                     ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
                     : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
@@ -266,7 +266,7 @@ export const AdminLayout: React.FC = () => {
               }
             >
               <div className="flex items-center gap-3">
-                <item.icon className="w-5 h-5 flex-shrink-0" />
+                <item.icon className="w-4 h-4 flex-shrink-0" />
                 <span>{item.label}</span>
               </div>
               {item.badge !== undefined && item.badge > 0 && (
@@ -279,7 +279,7 @@ export const AdminLayout: React.FC = () => {
         </nav>
 
         {/* Store Open/Close Switch in Sidebar */}
-        <div className="p-4 mx-4 mb-3 rounded-xl bg-slate-800/80 border border-slate-700/60">
+        <div className="px-3.5 py-3 mx-3 mb-2.5 rounded-xl bg-slate-800/80 border border-slate-700/60 flex-shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Store className="w-4 h-4 text-slate-400" />
@@ -312,7 +312,7 @@ export const AdminLayout: React.FC = () => {
         </div>
 
         {/* User Info & Logout */}
-        <div className="p-4 border-t border-slate-800 flex items-center justify-between bg-slate-950/40">
+        <div className="px-4 py-3 border-t border-slate-800 flex items-center justify-between bg-slate-950/40 flex-shrink-0">
           <div className="flex items-center gap-2.5 overflow-hidden">
             <div className="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-xs uppercase flex-shrink-0">
               {profile?.full_name?.charAt(0) || 'A'}
@@ -512,7 +512,7 @@ export const AdminLayout: React.FC = () => {
                 <X className="w-6 h-6" />
               </button>
             </div>
-            <nav className="flex-1 py-4 space-y-1.5">
+            <nav className="flex-1 min-h-0 py-4 space-y-1.5 overflow-y-auto">
               {navItems.map((item) => (
                 <NavLink
                   key={item.to}
