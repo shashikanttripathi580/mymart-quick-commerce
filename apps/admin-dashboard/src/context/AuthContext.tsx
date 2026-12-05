@@ -18,12 +18,17 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const allowDemoMode = !isSupabaseConfigured || import.meta.env.DEV;
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [isDemoMode, setIsDemoMode] = useState<boolean>(() => {
+    if (!allowDemoMode) {
+      localStorage.removeItem('mymart_admin_demo');
+      return false;
+    }
     return localStorage.getItem('mymart_admin_demo') === 'true';
   });
 
@@ -165,6 +170,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const enableDemoMode = () => {
+    if (!allowDemoMode) return;
     setIsDemoMode(true);
     localStorage.setItem('mymart_admin_demo', 'true');
     setUser({

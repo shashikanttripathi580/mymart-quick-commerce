@@ -22,7 +22,7 @@ $$;
 -- 3. Temporarily disable trigger on profiles to guarantee role update
 ALTER TABLE public.profiles DISABLE TRIGGER trg_prevent_role_elevation;
 
--- 4. Create admin user in auth.users with password 'Admin@123456'
+-- 4. Create admin user in auth.users (SECURITY: set your own strong password before executing)
 INSERT INTO auth.users (
   instance_id,
   id,
@@ -41,14 +41,14 @@ INSERT INTO auth.users (
   'authenticated',
   'authenticated',
   'admin@megamart.com',
-  crypt('Admin@123456', gen_salt('bf')),
+  crypt('REPLACE_WITH_STRONG_PASSWORD', gen_salt('bf')),
   NOW(),
   '{"provider":"email","providers":["email"]}',
   '{"full_name":"Store Owner"}',
   NOW(),
   NOW()
 ) ON CONFLICT (email) DO UPDATE SET
-  encrypted_password = crypt('Admin@123456', gen_salt('bf')),
+  encrypted_password = crypt('REPLACE_WITH_STRONG_PASSWORD', gen_salt('bf')),
   email_confirmed_at = NOW();
 
 -- 5. Set role to admin in profiles

@@ -13,6 +13,7 @@ export const Login: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showSetupHelp, setShowSetupHelp] = useState(false);
+  const allowDemoAndSetupHelp = !isSupabaseConfigured || import.meta.env.DEV;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,51 +126,55 @@ export const Login: React.FC = () => {
             </button>
           </form>
 
-          {/* Demo Launch Option for Immediate Testing */}
-          <div className="mt-6 pt-6 border-t border-slate-100">
-            <div className="bg-emerald-50/60 border border-emerald-200/80 rounded-2xl p-4 text-center">
-              <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-800">
-                <Zap className="w-3.5 h-3.5 text-emerald-600" /> Quick Testing Mode
+          {allowDemoAndSetupHelp && (
+            <>
+              {/* Demo Launch Option for Immediate Local Testing */}
+              <div className="mt-6 pt-6 border-t border-slate-100">
+                <div className="bg-emerald-50/60 border border-emerald-200/80 rounded-2xl p-4 text-center">
+                  <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-800">
+                    <Zap className="w-3.5 h-3.5 text-emerald-600" /> Quick Testing Mode
+                  </div>
+                  <p className="text-[11px] text-emerald-700 mt-1 mb-3">
+                    Inspect all admin features with preloaded mock grocery data &amp; orders
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleDemoLaunch}
+                    className="w-full py-2 px-3 bg-white hover:bg-emerald-100 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-300 shadow-xs transition"
+                  >
+                    Launch Live Demo as Store Owner
+                  </button>
+                </div>
               </div>
-              <p className="text-[11px] text-emerald-700 mt-1 mb-3">
-                Inspect all admin features with preloaded mock grocery data & orders
-              </p>
-              <button
-                type="button"
-                onClick={handleDemoLaunch}
-                className="w-full py-2 px-3 bg-white hover:bg-emerald-100 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-300 shadow-xs transition"
-              >
-                Launch Live Demo as Store Owner
-              </button>
-            </div>
-          </div>
 
-          {/* Supabase Setup Instructions Helper */}
-          <div className="mt-4 text-center">
-            <button
-              type="button"
-              onClick={() => setShowSetupHelp(!showSetupHelp)}
-              className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-800 font-medium"
-            >
-              <HelpCircle className="w-3.5 h-3.5" />
-              <span>How to setup Admin user in Supabase?</span>
-            </button>
+              {/* Supabase Setup Instructions Helper */}
+              <div className="mt-4 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowSetupHelp(!showSetupHelp)}
+                  className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-800 font-medium"
+                >
+                  <HelpCircle className="w-3.5 h-3.5" />
+                  <span>How to setup Admin user in Supabase?</span>
+                </button>
 
-            {showSetupHelp && (
-              <div className="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl text-left text-xs text-slate-600 space-y-1.5 leading-relaxed">
-                <p className="font-semibold text-slate-800">Assigning Admin Role:</p>
-                <ol className="list-decimal list-inside space-y-1 text-[11px]">
-                  <li>Sign up your account in Supabase Auth or Mobile App.</li>
-                  <li>Open Supabase SQL Editor and execute:</li>
-                </ol>
-                <pre className="bg-slate-900 text-emerald-400 p-2 rounded-lg text-[10px] overflow-x-auto">
+                {showSetupHelp && (
+                  <div className="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl text-left text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                    <p className="font-semibold text-slate-800">Assigning Admin Role:</p>
+                    <ol className="list-decimal list-inside space-y-1 text-[11px]">
+                      <li>Sign up your account in Supabase Auth or Mobile App.</li>
+                      <li>Open Supabase SQL Editor and execute:</li>
+                    </ol>
+                    <pre className="bg-slate-900 text-emerald-400 p-2 rounded-lg text-[10px] overflow-x-auto">
 {`UPDATE public.profiles
 SET role = 'admin'
 WHERE id = (SELECT id FROM auth.users WHERE email = 'your-email@example.com');`}
-                </pre>
+                    </pre>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
+            </>
+          )}
         </div>
       </div>
     </div>
