@@ -18,6 +18,11 @@ import { PaymentMethod, formatPaiseToRupees, formatIndianAddress } from '@mymart
 import { useCartStore } from '../store/cartStore';
 import { getCustomerAddresses, getStoreSettings, placeOrder } from '../lib/api';
 import { useCustomerAuth } from '../context/AuthContext';
+import {
+  RazorpayOptionCard,
+  RazorpayInfoBox,
+  executeMobileRazorpayCheckout,
+} from '../razorpay/RazorpayCheckoutSection';
 
 interface CheckoutScreenProps {
   onBack: () => void;
@@ -153,6 +158,20 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
     setErrorMessage(null);
 
     try {
+      if (paymentMethod === 'RAZORPAY') {
+        const result = await executeMobileRazorpayCheckout({
+          items: items.map((i) => ({
+            product_id: i.product.id,
+            quantity: i.quantity,
+          })),
+          address: selectedAddress as unknown as Record<string, unknown>,
+          userId: selectedAddress.user_id,
+        });
+        clearCart();
+        onOrderPlaced(result.order_id, result.order_number);
+        return;
+      }
+
       const payload = {
         address_id: selectedAddress.id,
         items: items.map((i) => ({
@@ -303,6 +322,19 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
             </TouchableOpacity>
           )}
 
+          {/* Pay Online via Razorpay */}
+          <RazorpayOptionCard
+            selected={paymentMethod === 'RAZORPAY'}
+            onSelect={() => {
+              setPaymentMethod('RAZORPAY');
+              setErrorMessage(null);
+            }}
+          />
+
+          {paymentMethod === 'RAZORPAY' && (
+            <RazorpayInfoBox totalPayablePaise={totalPayable} />
+          )}
+
           {/* Merchant UPI Payment Box when UPI selected */}
           {hasMerchantUpi && paymentMethod === 'UPI' && (
             <View style={styles.upiBox}>
@@ -416,7 +448,11 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
             <ActivityIndicator color="#ffffff" />
           ) : (
             <Text style={styles.placeOrderBtnText}>
-              {paymentMethod === 'UPI' ? 'Submit UPI Order →' : 'Place COD Order →'}
+              {paymentMethod === 'RAZORPAY'
+                ? 'Pay with Razorpay →'
+                : paymentMethod === 'UPI'
+                ? 'Submit UPI Order →'
+                : 'Place COD Order →'}
             </Text>
           )}
         </TouchableOpacity>

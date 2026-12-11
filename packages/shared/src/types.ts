@@ -68,7 +68,7 @@ export type OrderStatus =
 
 export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded';
 
-export type PaymentMethod = 'COD' | 'UPI';
+export type PaymentMethod = 'COD' | 'UPI' | 'RAZORPAY';
 
 export interface OrderAddressSnapshot {
   full_name: string;
@@ -106,6 +106,9 @@ export interface Order {
   payment_method: PaymentMethod;
   payment_status: PaymentStatus;
   upi_ref_number?: string | null;
+  razorpay_order_id?: string | null;
+  razorpay_payment_id?: string | null;
+  razorpay_signature?: string | null;
   order_status: OrderStatus;
   is_stock_restored: boolean;
   cancel_reason: string | null;
@@ -167,6 +170,9 @@ export interface PlaceOrderPayload {
   }[];
   payment_method?: PaymentMethod;
   upi_ref_number?: string;
+  razorpay_order_id?: string;
+  razorpay_payment_id?: string;
+  razorpay_signature?: string;
 }
 
 export interface UpdateOrderStatusPayload {

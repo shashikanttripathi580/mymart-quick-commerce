@@ -280,14 +280,14 @@ export const Orders: React.FC = () => {
                       <div className="mt-0.5 flex items-center gap-1">
                         <span
                           className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                            order.payment_method === 'UPI'
+                            order.payment_method === 'UPI' || order.payment_method === 'RAZORPAY'
                               ? 'bg-indigo-50 text-indigo-700'
                               : 'bg-slate-100 text-slate-600'
                           }`}
                         >
                           {order.payment_method || 'COD'}
                         </span>
-                        {order.payment_method === 'UPI' && (
+                        {(order.payment_method === 'UPI' || order.payment_method === 'RAZORPAY') && (
                           <span
                             className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
                               order.payment_status === 'paid'
@@ -295,7 +295,11 @@ export const Orders: React.FC = () => {
                                 : 'bg-amber-50 text-amber-700'
                             }`}
                           >
-                            {order.payment_status === 'paid' ? 'Paid' : 'Verify UTR'}
+                            {order.payment_status === 'paid'
+                              ? 'Paid'
+                              : order.payment_method === 'UPI'
+                              ? 'Verify UTR'
+                              : order.payment_status}
                           </span>
                         )}
                       </div>
@@ -407,7 +411,8 @@ export const Orders: React.FC = () => {
                       className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5"
                     >
                       <CheckCircle className="w-4 h-4" />{' '}
-                      {selectedOrder.payment_method === 'UPI'
+                      {selectedOrder.payment_method === 'UPI' ||
+                      selectedOrder.payment_method === 'RAZORPAY'
                         ? 'Mark Delivered'
                         : 'Mark Delivered (Collect COD)'}
                     </button>
@@ -455,7 +460,22 @@ export const Orders: React.FC = () => {
                   </span>
                 </div>
 
-                {selectedOrder.payment_method === 'UPI' ? (
+                {selectedOrder.payment_method === 'RAZORPAY' ? (
+                  <div className="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 space-y-1.5">
+                    <div className="flex justify-between text-xs">
+                      <span className="text-slate-500 font-semibold">Razorpay Payment ID</span>
+                      <span className="font-mono font-bold text-slate-900 select-all">
+                        {selectedOrder.razorpay_payment_id || 'Pending'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-xs">
+                      <span className="text-slate-500 font-semibold">Razorpay Order ID</span>
+                      <span className="font-mono text-slate-700 select-all">
+                        {selectedOrder.razorpay_order_id || 'N/A'}
+                      </span>
+                    </div>
+                  </div>
+                ) : selectedOrder.payment_method === 'UPI' ? (
                   <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div>
                       <p className="text-[11px] font-semibold text-slate-500">

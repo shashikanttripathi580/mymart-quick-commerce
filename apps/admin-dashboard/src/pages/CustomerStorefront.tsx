@@ -7,6 +7,7 @@ import {
   Product,
   Order,
   OrderStatus,
+  PaymentMethod,
   ORDER_STATUS_DETAILS,
   ORDER_STATUS_PROGRESS,
   isValidIndianMobile,
@@ -42,6 +43,7 @@ import {
   createCustomerOrder,
   subscribeToOrders,
 } from '../lib/api';
+import { RazorpayMethodSelector, RazorpayPayButton } from '../razorpay/RazorpayPaymentOption';
 
 interface CartItem {
   product: Product;
@@ -88,6 +90,7 @@ export const CustomerStorefront: React.FC = () => {
     pincode: '560038',
   });
   const [showAddressEdit, setShowAddressEdit] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('COD');
 
   // Sync cart to localStorage
   useEffect(() => {
@@ -621,6 +624,19 @@ export const CustomerStorefront: React.FC = () => {
                   </div>
                 )}
 
+                {/* Payment Method Selector (COD + Isolated Razorpay) */}
+                {cart.length > 0 && (
+                  <div className="mt-3">
+                    <RazorpayMethodSelector
+                      selectedMethod={paymentMethod}
+                      onSelectMethod={(method) => {
+                        setPaymentMethod(method);
+                        setOrderError(null);
+                      }}
+                    />
+                  </div>
+                )}
+
                 {orderError && (
                   <div className="mt-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
@@ -632,24 +648,44 @@ export const CustomerStorefront: React.FC = () => {
               {/* Checkout Action Button */}
               {cart.length > 0 && (
                 <div className="pt-2 border-t border-slate-200">
-                  <button
-                    onClick={() => placeOrderMutation.mutate()}
-                    disabled={placeOrderMutation.isPending}
-                    className="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white py-3 rounded-xl font-black text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-50"
-                  >
-                    {placeOrderMutation.isPending ? (
-                      'Placing Order...'
-                    ) : (
-                      <>
-                        <span>Pay {formatPaiseToRupees(finalTotalPaise)} on Delivery (COD)</span>
-                        <ChevronRight className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
-                  <p className="text-[10px] text-center text-slate-400 mt-1.5 flex items-center justify-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                    100% Free Technology Stack &bull; Cash on Delivery
-                  </p>
+                  {paymentMethod === 'RAZORPAY' ? (
+                    <RazorpayPayButton
+                      items={cart}
+                      address={address}
+                      totalPaise={finalTotalPaise}
+                      onOrderSuccess={(newOrder) => {
+                        setCart([]);
+                        setTrackedOrder(newOrder);
+                        localStorage.setItem('mymart_last_order', JSON.stringify(newOrder));
+                        setCurrentTab('tracking');
+                        refetchOrders();
+                        queryClient.invalidateQueries({ queryKey: ['store-products'] });
+                        queryClient.invalidateQueries({ queryKey: ['orders'] });
+                      }}
+                      onError={(msg) => setOrderError(msg || null)}
+                    />
+                  ) : (
+                    <>
+                      <button
+                        onClick={() => placeOrderMutation.mutate()}
+                        disabled={placeOrderMutation.isPending}
+                        className="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white py-3 rounded-xl font-black text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-50"
+                      >
+                        {placeOrderMutation.isPending ? (
+                          'Placing Order...'
+                        ) : (
+                          <>
+                            <span>Pay {formatPaiseToRupees(finalTotalPaise)} on Delivery (COD)</span>
+                            <ChevronRight className="w-4 h-4" />
+                          </>
+                        )}
+                      </button>
+                      <p className="text-[10px] text-center text-slate-400 mt-1.5 flex items-center justify-center gap-1">
+                        <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                        100% Free Technology Stack &bull; Cash on Delivery
+                      </p>
+                    </>
+                  )}
                 </div>
               )}
             </div>
@@ -730,13 +766,15 @@ export const CustomerStorefront: React.FC = () => {
                       {((trackedOrder as any).items || (trackedOrder as any).order_items || [])?.map((item: any) => (
                         <div key={item.id} className="py-1.5 flex justify-between">
                           <span className="text-slate-700 font-medium truncate max-w-[200px]">
-                            {item.quantity}x {item.product_name}
+                            {item.quantity}x {item.product_name || item.product_name_snapshot}
                           </span>
-                          <span className="font-bold text-slate-900">{formatPaiseToRupees(item.subtotal_paise)}</span>
+                          <span className="font-bold text-slate-900">
+                            {formatPaiseToRupees(item.subtotal_paise ?? item.line_total_paise ?? 0)}
+                          </span>
                         </div>
                       ))}
                       <div className="pt-2 flex justify-between font-black text-slate-900">
-                        <span>Total (COD)</span>
+                        <span>Total ({trackedOrder.payment_method || 'COD'})</span>
                         <span>{formatPaiseToRupees(trackedOrder.total_paise)}</span>
                       </div>
                     </div>

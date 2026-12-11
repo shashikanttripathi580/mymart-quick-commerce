@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import crypto from 'crypto';
+import { handleRazorpayRoutes } from '../../razorpay/server/razorpay-routes.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -63,7 +64,7 @@ function sendJson(res, statusCode, body) {
     'Content-Type': 'application/json',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Razorpay-Signature',
   });
   res.end(JSON.stringify(body));
 }
@@ -106,7 +107,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Razorpay-Signature',
     });
     return res.end();
   }
@@ -156,6 +157,19 @@ const server = http.createServer(async (req, res) => {
   }
 
   try {
+    // Isolated Razorpay Routes (/api/razorpay/*)
+    if (
+      await handleRazorpayRoutes(req, res, pathname, method, {
+        db,
+        saveDB,
+        broadcastEvent,
+        parseBody,
+        sendJson,
+      })
+    ) {
+      return;
+    }
+
     // 3. Health Check
     if (pathname === '/api/health' && method === 'GET') {
       return sendJson(res, 200, {
