@@ -1,0 +1,13 @@
+name = "mymart-razorpay-worker"
+main = "razorpay-worker.ts"
+compatibility_date = "2024-09-01"
+
+# Configure these secrets via `npx wrangler secret put <NAME>`:
+# - RAZORPAY_KEY_ID
+# - RAZORPAY_KEY_SECRET
+# - RAZORPAY_WEBHOOK_SECRET
+# - SUPABASE_URL
+# - SUPABASE_SERVICE_ROLE_KEY
+
+[vars]
+ENVIRONMENT = "production"

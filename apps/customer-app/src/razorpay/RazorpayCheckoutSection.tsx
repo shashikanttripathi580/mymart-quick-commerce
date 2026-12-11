@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Linking } from 'react-native';
 import { PaymentMethod, formatPaiseToRupees } from '@mymart/shared';
 
 interface RazorpayOptionCardProps {
@@ -97,6 +97,66 @@ export async function executeMobileRazorpayCheckout(params: {
   }
 
   const base = getRazorpayMobileApiBase();
+  const cfgRes = await fetch(`${base}/razorpay/config`);
+  const cfg = (await cfgRes.json().catch(() => ({}))) as { mode?: string };
+
+  if (cfg.mode === 'razorpay') {
+    const linkRes = await fetch(`${base}/razorpay/create-payment-link`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        items: params.items,
+        address_id: params.address?.id,
+        user_id: params.userId || params.address?.user_id,
+      }),
+    });
+
+    const linkData = (await linkRes.json().catch(() => ({}))) as {
+      payment_link_id?: string;
+      short_url?: string;
+      error?: string;
+    };
+
+    if (!linkRes.ok || !linkData.short_url || !linkData.payment_link_id) {
+      throw new Error(linkData.error || 'Could not create Razorpay payment link');
+    }
+
+    await Linking.openURL(linkData.short_url);
+
+    // Poll payment link status while customer completes payment in browser/UPI app
+    const deadline = Date.now() + 120_000;
+    while (Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 2500));
+      const statusRes = await fetch(
+        `${base}/razorpay/payment-link-status?id=${encodeURIComponent(linkData.payment_link_id)}`
+      );
+      const statusData = (await statusRes.json().catch(() => ({}))) as {
+        paid?: boolean;
+        status?: string;
+        order_id?: string;
+        order_number?: string;
+        error?: string;
+      };
+
+      if (statusData.paid && statusData.order_id && statusData.order_number) {
+        return {
+          order_id: statusData.order_id,
+          order_number: statusData.order_number,
+          payment_method: 'RAZORPAY',
+        };
+      }
+      if (statusData.paid && statusData.error) {
+        throw new Error(statusData.error);
+      }
+      if (statusData.status === 'cancelled' || statusData.status === 'expired') {
+        throw new Error(`Payment link ${statusData.status}. Please try again.`);
+      }
+    }
+
+    throw new Error(
+      'Payment confirmation timed out. If you completed payment, check My Orders in a few seconds.'
+    );
+  }
 
   const createRes = await fetch(`${base}/razorpay/create-order`, {
     method: 'POST',
@@ -113,38 +173,23 @@ export async function executeMobileRazorpayCheckout(params: {
     throw new Error(createData.error || 'Could not initialize Razorpay order');
   }
 
-  let verificationPayload: {
-    razorpay_order_id: string;
-    razorpay_payment_id: string;
-    razorpay_signature: string;
-  };
-
-  if (createData.mode === 'simulation') {
-    const simRes = await fetch(`${base}/razorpay/simulate-pay`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ razorpay_order_id: createData.order.id }),
-    });
-    const simData = await simRes.json().catch(() => ({}));
-    if (!simRes.ok) {
-      throw new Error(simData.error || 'Simulated Razorpay payment failed');
-    }
-    verificationPayload = {
-      razorpay_order_id: simData.razorpay_order_id,
-      razorpay_payment_id: simData.razorpay_payment_id,
-      razorpay_signature: simData.razorpay_signature,
-    };
-  } else {
-    throw new Error(
-      'Native Razorpay Checkout requires react-native-razorpay or a hosted Razorpay payment link on mobile. Please use Web Storefront or COD/UPI.'
-    );
+  const simRes = await fetch(`${base}/razorpay/simulate-pay`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ razorpay_order_id: createData.order.id }),
+  });
+  const simData = await simRes.json().catch(() => ({}));
+  if (!simRes.ok) {
+    throw new Error(simData.error || 'Simulated Razorpay payment failed');
   }
 
   const verifyRes = await fetch(`${base}/razorpay/verify-payment`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      ...verificationPayload,
+      razorpay_order_id: simData.razorpay_order_id,
+      razorpay_payment_id: simData.razorpay_payment_id,
+      razorpay_signature: simData.razorpay_signature,
       items: params.items,
       address: params.address,
       user_id: params.userId || 'cust-mobile',
