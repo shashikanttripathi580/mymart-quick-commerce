@@ -98,7 +98,13 @@ export async function executeMobileRazorpayCheckout(params: {
 
   const base = getRazorpayMobileApiBase();
   const cfgRes = await fetch(`${base}/razorpay/config`);
-  const cfg = (await cfgRes.json().catch(() => ({}))) as { mode?: string };
+  const cfg = (await cfgRes.json().catch(() => ({}))) as { enabled?: boolean; mode?: string };
+
+  if (cfg.mode === 'disabled' || cfg.enabled === false) {
+    throw new Error(
+      'Razorpay Worker is live, but RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET are not set in Cloudflare Worker secrets yet.'
+    );
+  }
 
   if (cfg.mode === 'razorpay') {
     const linkRes = await fetch(`${base}/razorpay/create-payment-link`, {
