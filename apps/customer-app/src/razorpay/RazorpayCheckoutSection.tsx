@@ -18,16 +18,14 @@ export function isMobileRazorpayConfigured(): boolean {
 
 /**
  * Isolated Razorpay payment method card for React Native CheckoutScreen.
- * Hidden automatically on mobile builds until EXPO_PUBLIC_RAZORPAY_API_URL is configured,
- * so real devices never hit a non-existent localhost endpoint.
+ * Visible on mobile checkout; clearly informs the user if EXPO_PUBLIC_RAZORPAY_API_URL
+ * is not configured yet instead of failing silently.
  */
 export const RazorpayOptionCard: React.FC<RazorpayOptionCardProps> = ({
   selected,
   onSelect,
 }) => {
-  if (!isMobileRazorpayConfigured()) {
-    return null;
-  }
+  const configured = isMobileRazorpayConfigured();
 
   return (
     <TouchableOpacity
@@ -43,7 +41,11 @@ export const RazorpayOptionCard: React.FC<RazorpayOptionCardProps> = ({
       </View>
       <View style={{ flex: 1, marginLeft: 10 }}>
         <Text style={styles.paymentName}>Pay Online (Razorpay)</Text>
-        <Text style={styles.paymentSub}>UPI, Debit/Credit Cards, NetBanking &amp; Wallets</Text>
+        <Text style={styles.paymentSub}>
+          {configured
+            ? 'UPI, Debit/Credit Cards, NetBanking & Wallets'
+            : 'UPI, Cards, NetBanking (Backend URL setup needed)'}
+        </Text>
       </View>
       <Text style={styles.rzpBadge}>RAZORPAY</Text>
     </TouchableOpacity>
@@ -54,17 +56,22 @@ interface RazorpayInfoBoxProps {
   totalPayablePaise: number;
 }
 
-export const RazorpayInfoBox: React.FC<RazorpayInfoBoxProps> = ({ totalPayablePaise }) => (
-  <View style={styles.infoBox}>
-    <Text style={styles.infoTitle}>
-      Instant Online Payment: {formatPaiseToRupees(totalPayablePaise)}
-    </Text>
-    <Text style={styles.infoText}>
-      Tap &ldquo;Pay with Razorpay&rdquo; below to authorize securely via Razorpay Checkout.
-      Your order is confirmed immediately after server-side signature verification.
-    </Text>
-  </View>
-);
+export const RazorpayInfoBox: React.FC<RazorpayInfoBoxProps> = ({ totalPayablePaise }) => {
+  const configured = isMobileRazorpayConfigured();
+
+  return (
+    <View style={styles.infoBox}>
+      <Text style={styles.infoTitle}>
+        Instant Online Payment: {formatPaiseToRupees(totalPayablePaise)}
+      </Text>
+      <Text style={styles.infoText}>
+        {configured
+          ? 'Tap "Pay with Razorpay" below to authorize securely via Razorpay Checkout. Your order is confirmed immediately after server-side signature verification.'
+          : 'Razorpay backend URL (EXPO_PUBLIC_RAZORPAY_API_URL) is not configured for mobile yet. Deploy razorpay-worker.ts and set the URL in .env, or select COD / Pay Now via UPI above.'}
+      </Text>
+    </View>
+  );
+};
 
 export function getRazorpayMobileApiBase(): string {
   const raw =
@@ -83,6 +90,12 @@ export async function executeMobileRazorpayCheckout(params: {
   order_number: string;
   payment_method: PaymentMethod;
 }> {
+  if (!isMobileRazorpayConfigured()) {
+    throw new Error(
+      'Razorpay backend URL (EXPO_PUBLIC_RAZORPAY_API_URL) is not configured for mobile yet. Please use COD or Pay Now via UPI, or deploy razorpay-worker.ts first.'
+    );
+  }
+
   const base = getRazorpayMobileApiBase();
 
   const createRes = await fetch(`${base}/razorpay/create-order`, {
